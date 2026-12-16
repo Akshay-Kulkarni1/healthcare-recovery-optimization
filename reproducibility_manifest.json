@@ -1,0 +1,171 @@
+{
+  "schema": "idr-consolidated-v2",
+  "python": "3.13.0 (main, Oct 23 2025, 21:03:57) [Clang 17.0.0 (clang-1700.3.19.1)]",
+  "platform": "darwin",
+  "previous_environment": {
+    "catboost": "1.2.10",
+    "duckdb": "2.0.1",
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.15.0"
+  },
+  "retained_sha256": {
+    ".gitignore": "4590795b7c23e2906166b4f97e79ea826daec315a90090f9f6849e52c02b9e41",
+    "data/raw/cms_idr/2025_q1.zip": "a7135f5b9d467fafa25bd5ca20d4b643dffd76113284a50b058e0702c90c668a",
+    "data/raw/cms_idr/2025_q2.zip": "eb4a21c6e4a4c298fa197fc945d0ce34605b9449b0557c29e60f8761ad76e424",
+    "data/raw/cms_idr/2025_q3.zip": "f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8",
+    "data/raw/cms_idr/2025_q4.zip": "60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+    "data/raw/cms_idr/data_dictionary.xlsx": "dcdb3c2082df311778589652e71bf3ff47d3d3a92650fbd0adebba0a3f96bf76",
+    "outputs/idr/lightgbm_global.txt": "37cfa143c5a0d5bcd6789defb6b06c86a0c9a24ff4acde414691f7426a3ccdf1",
+    "outputs/idr/neural_network_recency.pt": "b41d6f8e8ae10736555e0c767551ae29aaed0aff094e7cb9e38749e7630411b7",
+    "outputs/idr/catboost_offer_specialist.cbm": "a53b301c7b11f493d6c5c45fea3ea1da1c98ec5c09f52946190c8827486943de",
+    "outputs/idr/catboost_global.cbm": "c2d28dba7114d2c8d54c13c89afa243dea90b2cc0f22645a7a2051e7f11d2f54",
+    "requirements.txt": "9b49a19ddfaaf251632df741b717c5e14b4e9ae3d72455ca5327288a2259ff0a"
+  },
+  "new_sha256": {
+    "prediction/model.py": "864ae947f904ec5a6f79df390159aaea83068684d8c8a4c0e0aeb46cdbca292a",
+    "prediction/evaluate.py": "23e6db5e323234d8a638fd6ea30fbed4060dd8236d59a962cba65e5ec5f78059",
+    "prediction/rebuild.py": "84532ae2aa2c27927f6ba2f98472b1f5c3a92d2ddba7f014f3b86a574c40bce3",
+    "prediction/training_source.zip": "6b51a40dfae3b7a28de9ce8fb6f2b9b6171b8abd6579d64028719eb3a7346804",
+    "README.md": "8c3b4fee574eb4df492043ca31960b1897d25f539c7383e89c05bf5186546f01",
+    "docs/MODEL_BUILDING_JOURNEY.md": "5b39a1e8609b65c5683dff697c13b294992958b32e99ce2dde125b3ff4dea329",
+    "outputs/idr/model_config.json": "3b23f7c55b65a95409f7e994ab51a8553d11b65d914a978ae9bdbd652e69bdea",
+    "outputs/idr/financial_reference.npz": "11cd2a7d8e2e8749a3a60b805d67185d726ca16740a2a02f560c9689fe4ca9d4",
+    "outputs/idr/evaluation_dataset.npz": "89e8943c2bc68c660ee72a06a1bbd17329e927487e0107db3a2636b9cefa608c",
+    "outputs/idr/evaluation_report.json": "15e2c065b9da72a4704ccb1c240216e2479160c1ee8d428d4a53b15696555ffa",
+    "outputs/idr/evaluation_report.html": "22652fbcc000a097369e112b6c8a54e82f5d468f002989739e5be99c1a262198",
+    "prediction/__init__.py": "87f9005ab36dd5c12da9089b04e9374ce32581002102616680c5fe25dc5b04b4",
+    "selection/__init__.py": "064669011916753fdeedc12aa132ec0b4b795d0de2d4d492467240c403c77c50",
+    "selection/select_claims.py": "60533dea8aad311d10201ce1fc9ee5e9d396b29cc2a5bb5f5cc605ddb5d4831e",
+    "outputs/selection/selection_metrics.csv": "340ce870ab2205da78fb46438304f6ca634297241709ad5e74f850e9c8fdef97"
+  },
+  "replay": {
+    "status": "encoded_replay_passed",
+    "n": 540177,
+    "seconds": 46.26304262498161,
+    "max_probability_difference": 2.980232238769531e-07,
+    "decision_mismatches": 0,
+    "checks": [
+      "All four saved estimators replayed in separate tree and NN processes",
+      "Single-row and variable batch parity",
+      "Unknown categories, missing and extreme numerical inputs",
+      "Invalid schema and values rejected"
+    ],
+    "hashes": {
+      "catboost_global.cbm": "c2d28dba7114d2c8d54c13c89afa243dea90b2cc0f22645a7a2051e7f11d2f54",
+      "catboost_offer_specialist.cbm": "a53b301c7b11f493d6c5c45fea3ea1da1c98ec5c09f52946190c8827486943de",
+      "lightgbm_global.txt": "37cfa143c5a0d5bcd6789defb6b06c86a0c9a24ff4acde414691f7426a3ccdf1",
+      "neural_network_recency.pt": "b41d6f8e8ae10736555e0c767551ae29aaed0aff094e7cb9e38749e7630411b7"
+    },
+    "limitations": "Validation scope: encoded Q4 evaluation data."
+  },
+  "selected_metrics": {
+    "n": 540177,
+    "accuracy": 0.8702036554684853,
+    "roc_auc": 0.8482938243225306,
+    "log_loss": 0.3124131538131218,
+    "brier": 0.09731883193630611,
+    "ap_insurer": 0.584113090319054,
+    "ap_provider": 0.966381099278277,
+    "balanced_accuracy": 0.628306748195703,
+    "confusion": [
+      [
+        23609,
+        63308
+      ],
+      [
+        6805,
+        446455
+      ]
+    ],
+    "insurer_precision": 0.7762543565463274,
+    "insurer_recall": 0.2716269544507979,
+    "insurer_f1": 0.4024341393152705,
+    "provider_precision": 0.875808954357221,
+    "provider_recall": 0.9849865419406081,
+    "provider_f1": 0.9271948852727298,
+    "mean_probability": 0.855852321665898,
+    "prevalence": 0.8390953335665902,
+    "mean_bias": 0.016756988099307812,
+    "ece": 0.02014671003917095,
+    "calibration": [
+      {
+        "bin": 0,
+        "n": 11533,
+        "observed": 0.014393479580334692,
+        "predicted": 0.024780270587779027,
+        "gap": 0.010386791007444334
+      },
+      {
+        "bin": 1,
+        "n": 3672,
+        "observed": 0.1514161220043573,
+        "predicted": 0.14774289740463006,
+        "gap": -0.003673224599727243
+      },
+      {
+        "bin": 2,
+        "n": 3316,
+        "observed": 0.25512665862484923,
+        "predicted": 0.2516218711803598,
+        "gap": -0.0035047874444894545
+      },
+      {
+        "bin": 3,
+        "n": 4924,
+        "observed": 0.37083671811535335,
+        "predicted": 0.3547870344917168,
+        "gap": -0.016049683623636568
+      },
+      {
+        "bin": 4,
+        "n": 8485,
+        "observed": 0.49805539186800235,
+        "predicted": 0.4550725522002692,
+        "gap": -0.04298283966773314
+      },
+      {
+        "bin": 5,
+        "n": 14909,
+        "observed": 0.5810584210879335,
+        "predicted": 0.5556389452747279,
+        "gap": -0.025419475813205583
+      },
+      {
+        "bin": 6,
+        "n": 29800,
+        "observed": 0.6583221476510067,
+        "predicted": 0.6560504041404024,
+        "gap": -0.0022717435106043293
+      },
+      {
+        "bin": 7,
+        "n": 58247,
+        "observed": 0.7280374954933301,
+        "predicted": 0.7547163147581402,
+        "gap": 0.026678819264810083
+      },
+      {
+        "bin": 8,
+        "n": 94806,
+        "observed": 0.8171529228107925,
+        "predicted": 0.85455865994515,
+        "gap": 0.037405737134357464
+      },
+      {
+        "bin": 9,
+        "n": 310485,
+        "observed": 0.9581203600818075,
+        "predicted": 0.9734100652640494,
+        "gap": 0.01528970518224193
+      }
+    ]
+  },
+  "scope": "Frozen encoded replay",
+  "repository_layout": "prediction-selection-v1"
+}

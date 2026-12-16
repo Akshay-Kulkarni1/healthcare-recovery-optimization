@@ -1,0 +1,37 @@
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+
+# Python environment and cache
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Operating system and editor
+.vscode/
+
+# Credentials and environment variables
+.env
+.env.*
+*.pem
+
+# Raw and intermediate datasets
+/data/raw/
+/outputs/idr/parquet/
+/outputs/idr/nn_work/
+/outputs/idr/evaluation_dataset.npz
+/outputs/idr/evaluation.npz
+
+# Temporary utilities
+/print_structure.py
+
+# Local operational data and claim-level results
+/outputs/selection/selection_history.jsonl
+/outputs/selection/analyst_assignments.csv
+/data/operational/
+/data/financial/
+/outputs/selection/*.tmp
+/outputs/selection/*.npz
+/outputs/selection/*.parquet
+/outputs/idr/selection_history.jsonl
+/outputs/idr/analyst_assignments.csv
