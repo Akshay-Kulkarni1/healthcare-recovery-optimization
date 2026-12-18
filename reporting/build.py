@@ -1,5 +1,6 @@
 """Offline builder for the local dashboard and the GitHub Pages demo."""
 import argparse
+import base64
 import json
 import tempfile
 from pathlib import Path
@@ -87,17 +88,22 @@ def build(root, public=False, refresh=False):
     source = SNAPSHOT if public else local / 'dashboard.json'
     data = json.loads(source.read_text(encoding='utf-8'))
     validate(data, public)
+    icon = (HERE / 'ui' / 'favicon.png').read_bytes()
+    icon_url = 'favicon.png' if public else 'data:image/png;base64,' + base64.b64encode(icon).decode('ascii')
     html = (HERE / 'dashboard.html').read_text(encoding='utf-8')
     css = (HERE / 'ui' / 'style.css').read_text(encoding='utf-8')
     js = '\n'.join((HERE / 'ui' / (name + '.js')).read_text(encoding='utf-8')
                    for name in MODULES)
     payload = encode(data).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     for marker, content in [('/* DASHBOARD_CSS */', css), ('/* DASHBOARD_JS */', js),
-                            ('<!-- DASHBOARD_DATA -->', payload)]:
+                            ('{{FAVICON_URL}}', icon_url), ('<!-- DASHBOARD_DATA -->', payload)]:
         if html.count(marker) != 1:
             raise ValueError('Template marker missing or duplicated: ' + marker)
         html = html.replace(marker, content)
     destination = (root / 'docs' if public else local) / 'index.html'
+    if public:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        (destination.parent / 'favicon.png').write_bytes(icon)
     save(destination, html)
     print('Pages demo:' if public else 'Local dashboard:', destination)
     print('Review aggregates before publishing.' if public else
