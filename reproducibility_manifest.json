@@ -15,7 +15,6 @@
     "torch": "2.15.0"
   },
   "retained_sha256": {
-    ".gitignore": "4590795b7c23e2906166b4f97e79ea826daec315a90090f9f6849e52c02b9e41",
     "data/raw/cms_idr/2025_q1.zip": "a7135f5b9d467fafa25bd5ca20d4b643dffd76113284a50b058e0702c90c668a",
     "data/raw/cms_idr/2025_q2.zip": "eb4a21c6e4a4c298fa197fc945d0ce34605b9449b0557c29e60f8761ad76e424",
     "data/raw/cms_idr/2025_q3.zip": "f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8",
@@ -32,17 +31,49 @@
     "prediction/evaluate.py": "23e6db5e323234d8a638fd6ea30fbed4060dd8236d59a962cba65e5ec5f78059",
     "prediction/rebuild.py": "84532ae2aa2c27927f6ba2f98472b1f5c3a92d2ddba7f014f3b86a574c40bce3",
     "prediction/training_source.zip": "6b51a40dfae3b7a28de9ce8fb6f2b9b6171b8abd6579d64028719eb3a7346804",
-    "README.md": "8c3b4fee574eb4df492043ca31960b1897d25f539c7383e89c05bf5186546f01",
-    "docs/MODEL_BUILDING_JOURNEY.md": "5b39a1e8609b65c5683dff697c13b294992958b32e99ce2dde125b3ff4dea329",
+    "README.md": "a1b7a60108c81c6bc021ec0cf1197aa57c89962a62f708df983a7994605edfa8",
+    "docs/MODEL_BUILDING_JOURNEY.md": "0223ff28b5c20ddba828880ac3e93e6e2551f1fd471205ef6d806cc0eb7f0f8e",
     "outputs/idr/model_config.json": "3b23f7c55b65a95409f7e994ab51a8553d11b65d914a978ae9bdbd652e69bdea",
     "outputs/idr/financial_reference.npz": "11cd2a7d8e2e8749a3a60b805d67185d726ca16740a2a02f560c9689fe4ca9d4",
     "outputs/idr/evaluation_dataset.npz": "89e8943c2bc68c660ee72a06a1bbd17329e927487e0107db3a2636b9cefa608c",
     "outputs/idr/evaluation_report.json": "15e2c065b9da72a4704ccb1c240216e2479160c1ee8d428d4a53b15696555ffa",
     "outputs/idr/evaluation_report.html": "22652fbcc000a097369e112b6c8a54e82f5d468f002989739e5be99c1a262198",
     "prediction/__init__.py": "87f9005ab36dd5c12da9089b04e9374ce32581002102616680c5fe25dc5b04b4",
-    "selection/__init__.py": "064669011916753fdeedc12aa132ec0b4b795d0de2d4d492467240c403c77c50",
-    "selection/select_claims.py": "60533dea8aad311d10201ce1fc9ee5e9d396b29cc2a5bb5f5cc605ddb5d4831e",
-    "outputs/selection/selection_metrics.csv": "340ce870ab2205da78fb46438304f6ca634297241709ad5e74f850e9c8fdef97"
+    "selection/__init__.py": "505fa7efe5426eb481e6cc3bc618c1eb1ab24c09412e2aa1baaf4eebfadca756",
+    "selection/amounts.py": "edbeefff7e70b7469ede4b73632592d460a39d1c813867b2aa23efc09c609d03",
+    "selection/values.py": "fae02d6f9f63477bbc7abafdc05b383d549754df3a1fa11f2db83c6f15f00f7c",
+    "selection/evaluate.py": "21f51579e8c91473a124015d75336ced9b48f3e2d54b20cf854471e2179f26a8",
+    "selection/allocate.py": "cb30b53638dc4af3e9c68975aede837fb4feb8609c94945596c0f8ef6c133340",
+    "outputs/selection/amount_validation.json": "a6b44693df07a1d94713332ac8f4f7d64ffa3cb91169431630fb76615cf0626c",
+    "outputs/selection/recovery_values.npz": "5fddb7fbbb06d87d81ada8c93cf3b7620085e98b7b27f55225d7c3426ce661bf",
+    "outputs/selection/value_validation.json": "4fb19ce8773304b8c8fab26e6a37b9bf8819d67dd7a909834d4582d33c685ca3",
+    "outputs/selection/evaluation_metrics.csv": "c80c14e53b9485c415f06eb7182765c3768c9c39c3e52a8d3946c4674b4551de",
+    "outputs/selection/evaluation_report.json": "a49b7169fbfd3e723fec9150c05ae262787a0239086c8378d7d55af7a93b558f",
+    "outputs/selection/evaluation_report.html": "26d5077dde11eb1264024834b62f3f317a01c14ecc0dd1d6a3427625bcdb90c7",
+    "selection/research_source.zip": "73c11aaf0025ee03825860f2337ffd540c0437f0d51bc2e224bf529ce14aae39",
+    "validation/evaluate.py": "ebb297145393f980e136f48eb3953461bd2b01af077945b07a936a8afff6cc95",
+    "validation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/validation/evaluation_report.json": "36ddc3504ae517c0fe88912f81946e9b028297fcaf0e0896419c4fcac6c4eb86",
+    "outputs/validation/evaluation_report.html": "6cab429d9f0da95f2845639e3d19816fddbcbb416d94476103a09812c7edee33",
+    ".gitignore": "bbddd8dbbd75cd666644c530717ac6c260d554429b296863fcfe0fa0c8b35702",
+    "docs/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/index.html": "248eb377672997bd0da8493386cd2231b2c3f604dc15c77feef6d3bcc095181a",
+    "reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reporting/build.py": "5c52ff5cf10b63de450f654ff30402ea44ed6f9059836e7013fa4e26112406ab",
+    "reporting/check.cjs": "5a6338f646cd30fe2ab8baea110b38a669ee62d4d0b31f72da99c95dd791ab86",
+    "reporting/dashboard.html": "a687717276d7c5a64b1deed2e21142b589c26c291237a4f1c6abcee11213da39",
+    "reporting/export.py": "137cf4ecf91ec4668680f6e995c9cfd4b3f384fe765f19ef2e01f183c13b63e2",
+    "reporting/ui/app.js": "aa87d940f85cb809b57198129604336f1730620b9d94e9ec50ead44621741819",
+    "reporting/ui/components.js": "ddb84793c6cc99fe2d3dbd10e8bd150df004457c45e1e5d4cc2230719218b6b9",
+    "reporting/ui/data.js": "4f205c01b69396739faf0745719009f8651d9c775840e2261ac83032677118c9",
+    "reporting/ui/plots.js": "c184b79880b318e174a2f4615a74bb1bfc94143c150bb9d2c72468d925629dce",
+    "reporting/ui/recovery.js": "f3f9307489351765d1b42a3cc84d5bc3e857a52c0f052ef9d29fc2613cebf56a",
+    "reporting/ui/simulation.js": "8fc19669b095ab15235c13ad5af92f6efaf0b2902dbf6ddbf6ae4264b60f644b",
+    "reporting/ui/style.css": "3b0a11439b3e00f6dfa1bd468d170956f01cfca9ed7f5821cdd6821bdbcf2d5c",
+    "reporting/ui/validation.js": "99a09610e1b0f5e67f08a846b523c1f053486937b1df37216fff0f47c7ba9ec5",
+    "reporting/ui/workforce.js": "ae632d506d2e5d7eb68e92269765387f4c68ab330541f5e14c3881caa731256d",
+    "reporting/aggregate.json": "75fd690454786dacd20e5a06c48a9a17b461dc0e3675d70d3c7d6c0d1885a711",
+    "requirements.txt": "9b49a19ddfaaf251632df741b717c5e14b4e9ae3d72455ca5327288a2259ff0a"
   },
   "replay": {
     "status": "encoded_replay_passed",
@@ -167,5 +198,23 @@
     ]
   },
   "scope": "Frozen encoded replay",
-  "repository_layout": "prediction-selection-v1"
+  "repository_layout": "prediction-selection-reporting-v3",
+  "selection_evaluation": {
+    "report": "outputs/selection/evaluation_report.json",
+    "input_sha256": {
+      "candidates": "5fddb7fbbb06d87d81ada8c93cf3b7620085e98b7b27f55225d7c3426ce661bf",
+      "validation": "4fb19ce8773304b8c8fab26e6a37b9bf8819d67dd7a909834d4582d33c685ca3",
+      "predictions": "89e8943c2bc68c660ee72a06a1bbd17329e927487e0107db3a2636b9cefa608c"
+    },
+    "cohort": 315434,
+    "comparison_rows": 606,
+    "validation": "Recomputed from frozen monetary estimates and predictions; all saved comparison fields reconciled."
+  },
+  "dashboard": {
+    "source": "reporting/aggregate.json",
+    "public_build": "python3 -m reporting.build --public",
+    "entry": "docs/index.html",
+    "queue": "synthetic",
+    "local_only": "outputs/reporting/"
+  }
 }

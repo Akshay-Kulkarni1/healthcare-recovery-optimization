@@ -1,37 +1,61 @@
-__pycache__/
-.venv/
-*.pyc
+# macOS, editors and Python environments
 .DS_Store
-
-# Python environment and cache
-.pytest_cache/
-.ipynb_checkpoints/
-
-# Operating system and editor
+._*
+__MACOSX/
 .vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
 
-# Credentials and environment variables
+# Credentials and local configuration
 .env
 .env.*
 *.pem
+*.p12
+*.key
+*.pfx
 
-# Raw and intermediate datasets
-/data/raw/
-/outputs/idr/parquet/
-/outputs/idr/nn_work/
-/outputs/idr/evaluation_dataset.npz
-/outputs/idr/evaluation.npz
-
-# Temporary utilities
+# Raw inputs, analyst rosters and operational snapshots
+/data/
 /print_structure.py
+/recovery-review-*.txt
+/recovery-cleanup/
+/recovery-cleanup*.zip
 
-# Local operational data and claim-level results
-/outputs/selection/selection_history.jsonl
-/outputs/selection/analyst_assignments.csv
-/data/operational/
-/data/financial/
-/outputs/selection/*.tmp
-/outputs/selection/*.npz
-/outputs/selection/*.parquet
-/outputs/idr/selection_history.jsonl
-/outputs/idr/analyst_assignments.csv
+# Private dashboard, assignments and detailed estimates
+/outputs/reporting/
+/outputs/*
+!/outputs/idr/
+!/outputs/selection/
+!/outputs/validation/
+
+# Frozen model artifacts and aggregate reports only
+/outputs/idr/*
+!/outputs/idr/catboost_global.cbm
+!/outputs/idr/catboost_offer_specialist.cbm
+!/outputs/idr/lightgbm_global.txt
+!/outputs/idr/neural_network_recency.pt
+!/outputs/idr/model_config.json
+!/outputs/idr/financial_reference.npz
+!/outputs/idr/evaluation_report.html
+!/outputs/idr/evaluation_report.json
+
+/outputs/selection/*
+!/outputs/selection/amount_validation.json
+!/outputs/selection/value_validation.json
+!/outputs/selection/evaluation_metrics.csv
+!/outputs/selection/evaluation_report.html
+!/outputs/selection/evaluation_report.json
+
+/outputs/validation/*
+!/outputs/validation/evaluation_report.html
+!/outputs/validation/evaluation_report.json

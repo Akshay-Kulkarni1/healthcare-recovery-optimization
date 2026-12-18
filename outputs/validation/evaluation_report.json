@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "input_sha256": {
+    "candidates": "5fddb7fbbb06d87d81ada8c93cf3b7620085e98b7b27f55225d7c3426ce661bf",
+    "validation": "4fb19ce8773304b8c8fab26e6a37b9bf8819d67dd7a909834d4582d33c685ca3",
+    "predictions": "89e8943c2bc68c660ee72a06a1bbd17329e927487e0107db3a2636b9cefa608c"
+  },
+  "primary_capacity_percent": 10,
+  "seed": 2025,
+  "results": [
+    {
+      "pool_size": 315434,
+      "selected_cases": 31544,
+      "capacity_percent": 10,
+      "traditional_recovery_usd": 1059750827.0262859,
+      "combined_recovery_usd": 1068868696.133585,
+      "incremental_recovery_usd": 9117869.10729909,
+      "incremental_recovery_percent": 0.8603785790745064,
+      "traditional_wins": 26115,
+      "combined_wins": 27300,
+      "common_cases": 28805,
+      "changed_cases_each": 2739,
+      "traditional_expected_usd": 1093661178.9974442,
+      "combined_expected_usd": 1104893518.9517226,
+      "scope": "full_supported_pool",
+      "uncertainty": [
+        {
+          "cluster_field": "provider_domain",
+          "clusters": 284,
+          "largest_cluster_share": 0.19688429275220806,
+          "missing_domain_cases": 0,
+          "bootstrap_replicates": 5000,
+          "incremental_recovery_ci95_usd": [
+            -10423641.135047624,
+            31499641.32653664
+          ],
+          "incremental_percent_ci95": [
+            -0.9991479938240903,
+            4.061292029540717
+          ],
+          "extra_wins_ci95": [
+            -166.4545747500043,
+            2778.760762623958
+          ],
+          "valid_ratio_replicates": 5000,
+          "interval_excludes_zero": false,
+          "direction": "inconclusive"
+        },
+        {
+          "cluster_field": "payer_domain",
+          "clusters": 287,
+          "largest_cluster_share": 0.23637274358502888,
+          "missing_domain_cases": 0,
+          "bootstrap_replicates": 5000,
+          "incremental_recovery_ci95_usd": [
+            -12283225.306284374,
+            31606220.858645633
+          ],
+          "incremental_percent_ci95": [
+            -1.331653031865842,
+            2.7616488160119594
+          ],
+          "extra_wins_ci95": [
+            -257.94170985198707,
+            2771.650902957896
+          ],
+          "valid_ratio_replicates": 5000,
+          "interval_excludes_zero": false,
+          "direction": "inconclusive"
+        }
+      ]
+    },
+    {
+      "pool_size": 312279,
+      "selected_cases": 31228,
+      "capacity_percent": 10,
+      "traditional_recovery_usd": 706745459.27805,
+      "combined_recovery_usd": 715125940.3180921,
+      "incremental_recovery_usd": 8380481.040042162,
+      "incremental_recovery_percent": 1.1857849145013166,
+      "traditional_wins": 25798,
+      "combined_wins": 27002,
+      "common_cases": 28516,
+      "changed_cases_each": 2712,
+      "traditional_expected_usd": 717485149.3052094,
+      "combined_expected_usd": 727810809.6903226,
+      "scope": "excluding_top_1pct_estimated_amount",
+      "uncertainty": [
+        {
+          "cluster_field": "provider_domain",
+          "clusters": 280,
+          "largest_cluster_share": 0.19880299347698693,
+          "missing_domain_cases": 0,
+          "bootstrap_replicates": 5000,
+          "incremental_recovery_ci95_usd": [
+            -7575550.232050452,
+            21928903.096061822
+          ],
+          "incremental_percent_ci95": [
+            -1.274613859658036,
+            4.15811742642918
+          ],
+          "extra_wins_ci95": [
+            -42.02711148445144,
+            2333.806755372215
+          ],
+          "valid_ratio_replicates": 5000,
+          "interval_excludes_zero": false,
+          "direction": "inconclusive"
+        },
+        {
+          "cluster_field": "payer_domain",
+          "clusters": 284,
+          "largest_cluster_share": 0.23732623711488765,
+          "missing_domain_cases": 0,
+          "bootstrap_replicates": 5000,
+          "incremental_recovery_ci95_usd": [
+            -8934739.496199764,
+            24663286.044271525
+          ],
+          "incremental_percent_ci95": [
+            -1.333218139003935,
+            3.263085110929704
+          ],
+          "extra_wins_ci95": [
+            -56.182795565320156,
+            2400.639102625335
+          ],
+          "valid_ratio_replicates": 5000,
+          "interval_excludes_zero": false,
+          "direction": "inconclusive"
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "Retrospective comparison on the previously examined Q4 cohort; the 10% capacity was chosen in earlier analysis, not prospectively registered.",
+    "Amounts are estimates; outcomes are observed. No commissions, costs or collection assumptions enter the metric.",
+    "Paired cluster bootstrap keeps the original portfolio rankings and selections fixed. Cluster contributions are resampled together, dollar and win differences scaled to original cohort size, relative differences computed from each resampled baseline.",
+    "Provider and payer domains are imperfect proxies for correlated cases; separate one-way cluster analyses do not account for all crossed dependencies. Missing domains are grouped together.",
+    "Intervals describe resampling uncertainty conditional on the frozen models, estimates and selection rules; they do not include monetary model error, selection refitting or prospective drift. They are not proof of causal revenue uplift.",
+    "Tail sensitivity excludes the largest 1% by estimated amount; both policies are evaluated on the same reduced population. No multiple-capacity significance search."
+  ],
+  "trial_design": {
+    "control": "Traditional selection",
+    "treatment": "ML + Financial Decision Engine",
+    "design": "Randomize nonoverlapping eligible queue blocks within comparable time, payer, specialty and value strata; assign equal analyst-minute budgets and prevent cross-arm assignment. Freeze models and rules before launch. Use cluster-level intention-to-treat analysis, retaining unselected cases in each randomized queue. Keep collection and analyst-time attribution consistent.",
+    "primary": "Collected incremental recovery per allocated analyst hour, over a prespecified common follow-up horizon; use actual payments and reversals.",
+    "secondary": "Win rate, collected recovery, processing minutes, deadline misses and cost-adjusted contribution. Monitor client refund exposure.",
+    "sample_size": "Use a pilot with observed queue-level cash and hours to estimate cluster variance and intracluster dependence; choose a business-relevant minimum detectable effect, power (e.g. 80%) and two-sided alpha 0.05 before enrollment. Historical estimated payments cannot establish live cash variance or a valid required sample size.",
+    "decision": "Prespecify analysis, missing-data handling, stopping rules, guardrails and minimum improvement. Do not declare superiority from repeated interim looks; report confidence intervals and costs."
+  }
+}

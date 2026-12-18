@@ -1,1 +1,1 @@
-"""Claim selection and analyst allocation."""
+"""Financial recovery selection and analyst allocation."""

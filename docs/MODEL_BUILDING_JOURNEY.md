@@ -1,25 +1,18 @@
-# Model Development Journey
+# How the dispute prediction and selection models were developed
 
-**Federal IDR Dispute Outcome Prediction | December 2026**
+[Project overview](../README.md) · [Prediction diagnostics](../outputs/idr/evaluation_report.json) · [Selection results](../outputs/selection/evaluation_metrics.csv)
 
-## TL;DR
+The largest improvement came from adding offer ratios, dispute resolution entity information and other late-stage features. In matched CatBoost experiments, Q4 ROC-AUC increased from 0.679 to 0.835. The final ensemble reached 0.848. The timing of those features limits what this analysis can establish about decisions made earlier in the dispute process.
 
-- **Objective:** Estimate the probability of provider victory in healthcare payment disputes to support data-driven claim selection.
-- **Dataset:** CMS Federal IDR 2025 public-use records, comprising 5.78 million raw outcome records and 2.22 million disputes meeting the binary modeling cohort criteria.
-- **Methodology:** Chronological evaluation, systematic feature screening, financial feature engineering, gradient boosting, neural networks and ensemble optimization.
-- **Key discovery:** Introducing financial offer ratios, Certified IDR Entity (IDRE) information and additional late-stage features increased ROC-AUC from 0.6789 to 0.8348 in a matched experiment.
-- **Final architecture:** A four-estimator hybrid combining global CatBoost, specialist CatBoost, LightGBM and a recency-weighted neural network.
-- **Final performance:** 87.02% accuracy, 0.84829 ROC-AUC, 0.31241 log loss and 0.09732 Brier score across 540,177 Q4 disputes.
-- **Business application:** Probability estimation and dispute prioritization, providing the predictive foundation for expected-recovery optimization and resource allocation.
-- **Reproducibility:** Saved estimators, consolidated feature configuration, reproducible training source, automated inference validation and comprehensive statistical diagnostics.
+The analysis separates three questions. How well does the model identify provider victories? Which disputes should a team prioritize at a fixed capacity? How certain is the estimated financial difference?
 
 ## 1. Data selection and evidence boundaries
 
- Data source: CMS Federal IDR 2025 public-use records. [CMS Federal IDR reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports). The four 2025 ZIPs and data dictionary are preserved under `data/raw/cms_idr/`.
+The analysis uses 2025 public-use records from the [CMS Federal IDR reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports). The local pipeline reads the four quarterly archives and data dictionary from `data/raw/cms_idr/`.
 
-The source was profiled before modeling: 12 CSV tables, 5,783,034 outcome rows and the same number of anonymous offer rows. There were 2,225,185 distinct disputes in the raw outcome tables and 5,777,430 distinct dispute-line identifiers. Repeated line identifiers and cross-quarter disputes required explicit revision and cohort logic. The anonymous offer tables lack dispute identifiers, precluding reliable record-level linkage with the outcome tables. The code therefore uses published dispute-table ratios for individual modeling and only historical aggregate financial reference data where appropriate.
+The 12 source CSV tables contained 5,783,034 outcome rows and the same number of anonymous offer rows. There were 2,225,185 distinct disputes in the raw outcome tables and 5,777,430 distinct dispute-line identifiers. Repeated line identifiers and cross-quarter disputes required explicit revision and cohort logic. The anonymous offer tables lack dispute identifiers, precluding reliable record-level linkage with the outcome tables. The code therefore uses published dispute-table ratios for individual modeling and only historical aggregate financial reference data where appropriate.
 
-The final binary target is majority provider versus insurer victory at dispute level. Components are not independent decisions; tied/split or inconsistent outcomes and cross-quarter histories are excluded according to the retained SQL. The cohort is retrospective. Neither the winning offer nor collected cash is the target. This is a No Surprises Act payment-dispute problem.
+The final binary target is majority provider versus insurer victory at dispute level. Components are not independent decisions. Tied/split or inconsistent outcomes and cross-quarter histories are excluded according to the retained SQL. The cohort is retrospective. Neither the winning offer nor collected cash is the target. This is a No Surprises Act payment-dispute problem.
 
 | Reporting quarter | Eligible disputes | Provider wins | Provider share |
 |---|---:|---:|---:|
@@ -29,18 +22,15 @@ The final binary target is majority provider versus insurer victory at dispute l
 | Q4 | 540,177 | 453,260 | 83.91% |
 | Total | 2,220,856 | 1,925,506 | 86.70% |
 
-**Data-quality findings:** Twelve negative qualifying payment amounts (QPA), 111 negative initial payments and 42 negative cost-sharing values were found. An anonymous prevailing offer reached $263,442,351; no reliable unit correction was available. Published anomalies were retained and flagged for data-quality analysis. CPT (Current Procedural Terminology) represented roughly 91.06% of outcome rows. Service descriptions exhibited substantial redundancy with service codes. Q4 code-to-description dominant mapping was 99.89%. Modifiers introduced late in Q4 were absent in Q3 and excluded from model fitting. Air ambulance disputes represented 1.76% of the Q4 evaluation cohort. Vehicle type and clinical capacity were retained as segment-specific predictors.
-
-**Supporting analysis:** Source profiling, exploratory data analysis, revision analysis, financial data-quality assessment and raw-feature screening informed the cohort construction and feature selection methodology. The original data preparation logic is preserved in the training source.
+Twelve negative qualifying payment amounts (QPA), 111 negative initial payments and 42 negative cost-sharing values were found. An anonymous prevailing offer reached $263,442,351. No reliable unit correction was available. Published anomalies were retained and flagged for data-quality analysis. CPT (Current Procedural Terminology) represented roughly 91.06% of outcome rows. Service descriptions exhibited substantial redundancy with service codes. Q4 code-to-description dominant mapping was 99.89%. Modifiers introduced late in Q4 were absent in Q3 and excluded from model fitting. Air ambulance disputes represented 1.76% of the Q4 evaluation cohort. Vehicle type and clinical capacity were retained as segment-specific predictors.
 
 ## 2. Establish a realistic validation design
 
 Forward reporting-quarter evaluation was used to assess temporal generalization. Experimental folds included Q1→Q2, Q1–Q2→Q3, Q3→Q4 and Q1–Q3→Q4.
 
-The final ensemble used 551,390 Q3 training records and 50,000 deterministic Q3 development records. The neural network selection procedure allocated 25,000 development records to early stopping, 12,500 to ensemble weight selection and 12,500 to classification threshold
-optimization.
+The final ensemble used 551,390 Q3 training records and 50,000 deterministic Q3 development records. The neural network selection procedure allocated 25,000 development records to early stopping, 12,500 to ensemble weight selection and 12,500 to classification threshold optimization.
 
-The final model was evaluated on 540,177 Q4 disputes. Earlier experiments used different training sample sizes; comparisons are therefore interpreted within their respective experimental designs.
+The final model was evaluated on 540,177 Q4 disputes. Earlier experiments used different training sample sizes. Comparisons are therefore interpreted within their respective experimental designs.
 
 Provider victory prevalence declined by 3.00 percentage points from Q3 to Q4. Distributional analysis identified changes in default frequency, service composition and organization-level outcome rates. Within-group outcome-rate changes accounted for a substantial portion of the observed decline, indicating temporal shifts beyond changes in population composition.
 
@@ -48,19 +38,19 @@ Q4 served as a retrospective temporal evaluation period throughout iterative mod
 
 ## 3. Baseline models and feature discovery
 
-Initial models used eight intake-like structural and service fields. Smoothed service rates, logistic regression, CatBoost and LightGBM were compared. Q3→Q4 CatBoost base AUC was about 0.591; adding count/bundle structure changed little. Adding provider, payer, plan, group, NPI and email-domain fields improved AUC to approximately 0.672 on the matched 250,000-row CatBoost experiment (log loss 0.4193 vs 0.4376 for the base). Organizational characteristics emerged as important predictors of dispute outcomes.
+Initial models used eight intake-like structural and service fields. Smoothed service rates, logistic regression, CatBoost and LightGBM were compared. Q3→Q4 CatBoost base AUC was about 0.591. Adding count/bundle structure changed little. Adding provider, payer, plan, group, NPI and email-domain fields improved AUC to approximately 0.672 on the matched 250,000-row CatBoost experiment (log loss 0.4193 vs 0.4376 for the base). Organizational characteristics emerged as important predictors of dispute outcomes.
 
 An organizational identity analysis evaluated provider and payer email domains as complementary identifiers. The ten largest domains represented 61.71% and 89.03% of provider and payer dispute volumes, respectively.
 
-Observed domain features outperformed training-derived name-to-domain mappings in Q3→Q4 evaluation, supporting their retention as additional organizational signals. Email domains represent contact organization patterns rather than verified corporate ownership.
+Observed domain features outperformed training-derived name-to-domain mappings in Q3→Q4 evaluation, supporting their retention as additional organizational signals. Email domains group contacts but cannot establish corporate ownership.
 
 Historical outcome rates and pair-specific priors provided predictive information but did not outperform the organizational feature model. Adding 30 historical features and 48 contextual rate features, varying training sizes from 50,000 to full Q3, and testing boosting algorithms did not deliver substantial improvement. The full diagnostic CatBoost reached about 0.680 AUC and 0.4160 log loss. Same-quarter validation AUC was markedly higher than later-quarter AUC. Increasing training volume alone yielded limited incremental improvements.
 
-**Decision:** Learning-curve analysis and model comparisons indicated diminishing returns from expanding training volume and algorithm complexity. Subsequent development prioritized raw-feature discovery and financial information to improve predictive discrimination.
+The next experiments focused on financial inputs and the organization handling the dispute.
 
 ## 4. Raw financial and IDRE audit
 
-The exhaustive raw feature screen compared smoothed candidate-plus-context predictions against a common service-code/place context. The following were incremental Q3→Q4 AUC changes for emergency disputes in that screening design, not final-model ablations:
+The exhaustive raw feature screen compared smoothed candidate-plus-context predictions against a common service-code/place context. The table reports incremental Q3→Q4 AUC in that emergency-dispute screen. The final model uses a different feature set.
 
 | Candidate feature | Incremental ROC-AUC |
 |---|---:|
@@ -72,29 +62,29 @@ The exhaustive raw feature screen compared smoothed candidate-plus-context predi
 | Provider offer / QPA | +0.05092 |
 | Provider offer / median provider offer | +0.04030 |
 
-When analysis was restricted to nonmissing single values, effects were smaller, indicating that some predictive power was in missingness itself. For instance, missing insurer-offer/median ratios had very high provider win rates. This is both an empirical discovery and a leakage concern: final published missingness may reflect subsequent procedural events. Geographic-region and raw-dollar patterns in anonymous offers could not justify individual linkage. Historical anonymous financial benchmark aggregates added comparatively little. Certified IDRE showed large outcome-rate differences across entities.
+When analysis was restricted to nonmissing single values, effects were smaller, indicating that some predictive power was in missingness itself. For instance, missing insurer-offer/median ratios had very high provider win rates. This pattern raises a leakage concern because the published missingness may reflect later procedural events. Geographic-region and raw-dollar patterns in anonymous offers could not justify individual linkage. Historical anonymous financial benchmark aggregates added comparatively little. Certified IDRE showed large outcome-rate differences across entities.
 
 The prediction scope was extended from intake-stage attributes to late-stage dispute characteristics, incorporating submitted financial offers and IDRE information. The 30-feature model added IDRE, specialty, air-specific fields and six financial inputs. In matched full-Q3 CatBoost fits, Q4 AUC rose from 0.678861 to 0.834810 and accuracy from 83.7825% to 86.6083%. Log loss fell from 0.419141 to 0.323168. This produced a net improvement of 15,264 correct classifications. It is the largest demonstrated improvement, but the public data cannot confirm as-of availability of every feature.
 
-**Decision:** retain financial information and IDRE; exclude explicit eventual default, prevailing offer, outcome, closure/duration, and unsupported record-level linkage.
+The model retained financial ratios and IDRE. It excluded eventual default, the prevailing offer, outcome and closure information.
 
 ## 5. Specialist routing and financial feature engineering
 
-The next model expanded to 60 features: practice size; IDRE×payer/provider domain, service, specialty and plan interactions; ratio minima, maxima and coverage; offer gaps and log ratios. A global CatBoost and a specialist fit to disputes with both published offer ratios were combined. The routing rule uses available ratio presence, never eventual default status. The Q3-selected specialist weight was 70% within that subset. Q4 accuracy rose to 86.8286%, AUC 0.844927 and log loss 0.316738.
+The next model used 60 features. These included practice size, IDRE interactions with organizations and services, ratio ranges, offer gaps and log ratios. A global CatBoost and a specialist fit to disputes with both published offer ratios were combined. The routing rule uses available ratio presence, never eventual default status. The Q3-selected specialist weight was 70% within that subset. Q4 accuracy rose to 86.8286%, AUC 0.844927 and log loss 0.316738.
 
-A 95-feature hierarchical residual alternative used cross-fitted organization/financial analog histories. It did not improve the result: Q4 AUC 0.836949, log loss 0.324899 and 34 fewer correct classifications than the incumbent at their respective thresholds. Exact historical analog coverage fell from roughly 37% in development to 5.5% in Q4. The data did not support replacing the incumbent with detailed historical rates.
+A 95-feature hierarchical residual alternative used cross-fitted organization/financial analog histories. It reached Q4 AUC 0.836949 and log loss 0.324899, with 34 fewer correct classifications than the incumbent at their respective thresholds. Exact historical analog coverage fell from roughly 37% in development to 5.5% in Q4. The data did not support replacing the incumbent with detailed historical rates.
 
-The richer experiment generated 238 features and retained 202 after eliminating 36 train-constant fields. Additions included explicit raw missingness-token shares, specialty and code families, offer dispersion and same-line log quantities, relative benchmarks, date features, and train-only peer percentiles with minimum support of 30. Published missing-value tokens were preserved as distinct categorical states. Financial features were engineered from observed ratios without imputing unsupported claim-level monetary amounts. The Q3-selected ensemble used 50% of the 60-feature routed CatBoost prediction and 50% of rich LightGBM, with zero weight on rich CatBoost. Q4 accuracy was 86.9258%, AUC 0.847013 and log loss 0.314701. This added 525 net correct predictions over the 60-feature model; most of that gain came from default cases, not contested cases.
+The richer experiment generated 238 features and retained 202 after eliminating 36 train-constant fields. Additions included explicit raw missingness-token shares, specialty and code families, offer dispersion and same-line log quantities, relative benchmarks, date features, and train-only peer percentiles with minimum support of 30. Published missing-value tokens were preserved as distinct categorical states. Financial features were engineered from observed ratios without imputing unsupported claim-level monetary amounts. The Q3-selected ensemble used 50% of the 60-feature routed CatBoost prediction and 50% of rich LightGBM, with zero weight on rich CatBoost. Q4 accuracy was 86.9258%, AUC 0.847013 and log loss 0.314701. This added 525 net correct predictions over the 60-feature model. Most of that gain came from default cases, not contested cases.
 
 Hyperparameter optimization used earlier and later initiation-date subsets within Q3, evaluating 12 initial configurations, four larger finalists and two refitted estimators. Neither tuned estimator improved upon the incumbent ensemble during Q4 evaluation. Development-based ensemble selection retained the incumbent.
 
-## 6. Neural Network Development and Ensemble Integration
+## 6. Neural networks and ensemble weights
 
-The first neural experiment used train-only categorical embeddings, robustly scaled numerical features with explicit missingness indicators, three residual MLP blocks, AdamW and early stopping. Compact (60) and rich (202) networks reached Q4 AUC 0.836784 and 0.843376 respectively; neither improved the tree ensemble. Validation loss started rising after epoch five. The training implementation isolates data preparation, tree-model inference and PyTorch execution into separate processes to improve runtime reliability across native machine learning libraries. Neural network training supports Apple MPS and CPU execution.
+The first neural experiment used train-only categorical embeddings, robustly scaled numerical features with explicit missingness indicators, three residual MLP blocks, AdamW and early stopping. Compact (60) and rich (202) networks reached Q4 AUC 0.836784 and 0.843376 respectively. Neither improved the tree ensemble. Validation loss started rising after epoch five. The training implementation isolates data preparation, tree-model inference and PyTorch execution into separate processes to improve runtime reliability across native machine learning libraries. Neural network training supports Apple MPS and CPU execution.
 
 A subsequent neural network experiment evaluated stronger regularization, piecewise-linear numerical representations and initiation-recency weighting. Model capacity was reduced, categorical dropout was increased, and financial variables were represented through piecewise-linear bases to capture nonlinear relationships across numerical ranges.
 
-Three configurations were evaluated:
+The three configurations produced the following Q4 results.
 
 | Neural network configuration | Q4 ROC-AUC |
 |---|---:|
@@ -106,14 +96,11 @@ The recency-weighted configuration applied a 45-day half-life with a minimum sam
 
 Although the recency-weighted neural network had lower standalone discrimination, development-based ensemble selection assigned it a 25% weight.
 
-On Q4 evaluation, the resulting hybrid corrected 2,867 previous errors while introducing 2,356 new errors, producing a net improvement of 511 classifications, including 462 additional correct contested-dispute
-predictions.
-
-The result demonstrates the value of complementary predictions rather than standalone model performance as the sole criterion for ensemble inclusion.
+On Q4 evaluation, the resulting hybrid corrected 2,867 previous errors while introducing 2,356 new errors, producing a net improvement of 511 classifications, including 462 additional correct contested-dispute predictions.
 
 ### Final ensemble architecture
 
-The selected hybrid ensemble combines four trained estimators:
+The final ensemble combines four estimators.
 
 | Estimator | Role |
 |---|---|
@@ -124,12 +111,12 @@ The selected hybrid ensemble combines four trained estimators:
 
 Let G, S, L and N represent the predicted provider victory probabilities from global CatBoost, specialist CatBoost, LightGBM and the neural network, respectively.
 
-The routed CatBoost probability is defined as:
+The routed CatBoost probability depends on the available offers.
 
 - P = 0.30G + 0.70S when both offer ratios are available.
 - P = G otherwise.
 
-The final ensemble probability is:
+The final probability combines the routed prediction with LightGBM and the neural network.
 
 `P(final) = 0.375P + 0.375L + 0.25N`
 
@@ -137,17 +124,17 @@ Ensemble weights were selected using Q3 development data and held constant durin
 
 The classification operating point of 0.48595 was selected by maximizing accuracy on Q3 development data and held constant during Q4 evaluation. Full precision is maintained in the model configuration.
 
-The threshold defines the statistical classification policy rather than the operational claim-selection policy.
+This threshold determines the predicted class. The selection policy uses the full probability.
 
-## 7. Comparative Model Performance
+## 7. Model comparison
 
-All numbers below describe Q4; thresholds and sample sizes differ where noted.
+All numbers below describe Q4. Thresholds and sample sizes differ where noted.
 
 | Candidate | Accuracy | AUC | Log loss | Decision |
 |---|---:|---:|---:|---|
 | Always provider | 83.9095% | 0.500000 | — | Baseline |
 | Full-Q3 CatBoost, 20 features, 0.5 | 83.7825% | 0.678861 | 0.419141 | Superseded |
-| Full-Q3 CatBoost, 30 features, 0.5 | 86.6083% | 0.834810 | 0.323168 | Main breakthrough |
+| Full-Q3 CatBoost, 30 features, 0.5 | 86.6083% | 0.834810 | 0.323168 | Offer-stage features added |
 | 60-feature routed CatBoost | 86.8286% | 0.844927 | 0.316738 | Retained component |
 | Hierarchical residual | 86.8223% | 0.836949 | 0.324899 | Rejected |
 | 202-feature tree ensemble | 86.9258% | 0.847013 | 0.314701 | Retained component |
@@ -188,7 +175,7 @@ Probability calibration was evaluated using the Brier score and expected calibra
 
 The final ensemble improved overall accuracy, discrimination and probabilistic performance relative to the previous tree ensemble. However, insurer recall and balanced accuracy declined at the selected classification operating point. This trade-off reinforces the distinction between probability estimation, classification threshold selection and operational claim prioritization.
 
-### Operating point analysis
+### Classification thresholds
 
 | Optimization criterion | Threshold |
 |---|---:|
@@ -201,7 +188,7 @@ The final ensemble improved overall accuracy, discrimination and probabilistic p
 
 Alternative operating points were evaluated retrospectively on Q4 to characterize classification trade-offs. The maximum attainable Q4 accuracy through global threshold adjustment was 87.0331%, indicating limited improvement potential from threshold optimization alone.
 
-### Dispute Ranking Performance
+### Ranking by win probability
 
 | Selection coverage | Disputes selected | Provider victories | Observed win rate | Lift |
 |---|---:|---:|---:|---:|
@@ -233,7 +220,7 @@ Native and permutation importance measure predictive contribution and sensitivit
 
 Detailed results are available in `outputs/idr/evaluation_report.html` and `outputs/idr/evaluation_report.json`.
 
-## 9. Reproducibility and Final Implementation
+## 9. Reproducibility
 
 The final implementation separates model inference, evaluation and training reproduction.
 
@@ -245,12 +232,12 @@ The final implementation separates model inference, evaluation and training repr
 | `prediction/training_source.zip` | Original data preparation and training implementation |
 | `model_config.json` | Feature schema, model configuration and historical training metadata |
 | `financial_reference.npz` | Financial peer-reference distributions |
-| `evaluation_dataset.npz` | Encoded evaluation features, labels and predictions |
+| `evaluation_dataset.npz` | Local-only encoded features, labels and predictions |
 | `evaluation_report.html` | Visual model evaluation report |
 | `evaluation_report.json` | Machine-readable evaluation results |
 | `reproducibility_manifest.json` | Artifact integrity and reproducibility metadata |
 
-The four retained model artifacts are:
+The four fitted estimators are stored in `outputs/idr/`.
 
 - `catboost_global.cbm`
 - `catboost_offer_specialist.cbm`
@@ -261,16 +248,41 @@ Automated validation covers saved-model inference replay, probability and classi
 
 Frozen-model replay reproduces the saved evaluation results without retraining. The original training procedure is retained separately for complete model reconstruction. Newly fitted parameters may vary across hardware and software environments.
 
-Large source and evaluation datasets are maintained separately from Git. Reproduction requirements and execution instructions are documented in `README.md`.
+Large source and evaluation datasets are maintained separately from Git. See the [reproduction instructions](../README.md#reproduce-the-analysis) for data requirements and commands.
 
-## 10. Business Application and Claim-Selection Strategy
+## 10. From predicted wins to estimated recovery
 
-The predictive model estimates the probability of provider victory for each eligible dispute. These probabilities provide an input to financial and operational decision-making rather than a standalone determination of whether a dispute should be pursued.
+A high probability of winning does not determine the size of a payment. The selection policy multiplies each estimated positive additional payment by the predicted probability of a provider victory. The historical evaluation multiplies that same amount by the observed binary outcome. Losses contribute zero. No collection rate, commission or processing cost enters this comparison.
 
-The proposed decision layer will combine predicted probabilities with expected incremental recovery, processing costs, deadlines, risk tolerance and resource constraints.
+The earlier unit-value benchmark and illustrative company-contribution scenario are preserved in `selection/research_source.zip`. The active selection pipeline estimates monetary components, validates payment and refund scenarios on anonymous observations, and ranks supported single-line disputes. It compares three policies across 1% through 100% capacity and a separate top-ten setting.
 
-Disputes can then be prioritized according to expected financial contribution, subject to operational constraints.
+### Compare the same workload
 
-This separation allows the predictive model to be evaluated using statistical performance metrics while enabling claim-selection policies to be evaluated against business objectives.
+Of the 540,177 prediction cases, 315,434 supported the monetary comparison. At 10% capacity each policy selected 31,544 disputes. The portfolios shared 28,805 disputes and differed by 2,739 selections each.
 
-The current predictive model uses Federal IDR payment-dispute outcomes rather than actual collected-cash or ERISA benefit-appeal outcomes. Operational application requires verification of feature availability at the intended prediction time, independent temporal validation and appropriate financial inputs.
+| Q4 result | Amount ranking | Amount × probability |
+| --- | ---: | ---: |
+| Provider victories | 26,115 | 27,300 |
+| Win rate | 82.79% | 86.55% |
+| Estimated recovery | $1,059.75M | $1,068.87M |
+
+The $9.12M estimated difference equals 0.86% of the traditional estimate. This result concerns a different ranking and population from the probability-only top decile in section 8.
+
+### Quantify uncertainty
+
+The paired bootstrap keeps each selected portfolio fixed and resamples entire provider or payer domain clusters. Both policies receive the same resampled clusters within a replicate. Each analysis uses 5,000 replicates.
+
+| Population | Estimated difference | Provider-cluster 95% interval | Payer-cluster 95% interval |
+| --- | ---: | ---: | ---: |
+| Full supported pool | $9.12M | −$10.42M to $31.50M | −$12.28M to $31.61M |
+| Excluding the largest 1% by estimated amount | $8.38M | −$7.58M to $21.93M | −$8.93M to $24.66M |
+
+All four intervals include zero. The result remains inconclusive after excluding the largest 1%. Domain clusters approximate correlated disputes, and the two separate analyses cannot account for all relationships across providers and payers. A prospective study would need to compare actual collections under equal review budgets.
+
+## 11. Analyst assignment and reporting
+
+The allocator filters for eligibility, availability, deadlines and prior assignment. With uniform processing times and compatible skills, it selects the highest-ranked disputes. With different handling times or skill constraints, it uses mixed-integer optimization. The evaluator adds outcomes after assignments are fixed.
+
+The quarterly staffing estimate rounds up to 41 analysts at six productive hours per day across 65 days. The daily simulation uses an independent roster of 40 analysts. Neither assumption comes from observed handling times.
+
+The local dashboard uses a hypothetical arrival day and detailed case-level estimates. The public build uses aggregate evaluation results and a synthetic example queue. The saved daily comparison remains tied to the historical scenario when the user changes staffing.

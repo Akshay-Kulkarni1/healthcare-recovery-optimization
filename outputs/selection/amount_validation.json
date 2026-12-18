@@ -1,0 +1,1789 @@
+{
+  "version": "1.0.0",
+  "source": "CMS Federal IDR 2025 public-use files",
+  "source_url": "https://www.cms.gov/nosurprises/policies-and-resources/reports",
+  "sources": [
+    {
+      "archive": "2025_q3.zip",
+      "member": "federal-idr-puf-2025-q3/federal-idr-puf-2025-q3-qpa-and-offers.csv",
+      "crc32": "b10cb9f9",
+      "source_rows": 1587953,
+      "member_bytes": 296471220,
+      "numeric_audit_before_component_exclusion": {
+        "qpa": {
+          "nonnegative_numeric": 1215856,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 372097,
+          "other_invalid": 0
+        },
+        "provider": {
+          "nonnegative_numeric": 1359558,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 228395,
+          "other_invalid": 0
+        },
+        "insurer": {
+          "nonnegative_numeric": 1095269,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 492684,
+          "other_invalid": 0
+        },
+        "initial": {
+          "nonnegative_numeric": 1481844,
+          "negative_numeric_excluded": 104,
+          "missing_or_suppressed_token": 106005,
+          "other_invalid": 0
+        },
+        "costshare": {
+          "nonnegative_numeric": 1555394,
+          "negative_numeric_excluded": 2,
+          "missing_or_suppressed_token": 32557,
+          "other_invalid": 0
+        }
+      },
+      "retained_rows": 1498998
+    },
+    {
+      "archive": "2025_q4.zip",
+      "member": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-qpa-and-offers.csv",
+      "crc32": "56006006",
+      "source_rows": 1419980,
+      "member_bytes": 267705739,
+      "numeric_audit_before_component_exclusion": {
+        "qpa": {
+          "nonnegative_numeric": 1082035,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 337945,
+          "other_invalid": 0
+        },
+        "provider": {
+          "nonnegative_numeric": 1181993,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 237987,
+          "other_invalid": 0
+        },
+        "insurer": {
+          "nonnegative_numeric": 1051067,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 368913,
+          "other_invalid": 0
+        },
+        "initial": {
+          "nonnegative_numeric": 1321699,
+          "negative_numeric_excluded": 7,
+          "missing_or_suppressed_token": 98274,
+          "other_invalid": 0
+        },
+        "costshare": {
+          "nonnegative_numeric": 1388189,
+          "negative_numeric_excluded": 40,
+          "missing_or_suppressed_token": 31751,
+          "other_invalid": 0
+        }
+      },
+      "retained_rows": 1319179
+    },
+    {
+      "archive": "2025_q4.zip",
+      "member": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-oon-air-ambulance.csv",
+      "crc32": "516994ad",
+      "source_rows": 12296,
+      "member_bytes": 6128829,
+      "numeric_audit_before_component_exclusion": {
+        "q_rel": {
+          "nonnegative_numeric": 11184,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 979,
+          "other_invalid": 0
+        },
+        "p_rel": {
+          "nonnegative_numeric": 11135,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 1028,
+          "other_invalid": 0
+        },
+        "i_rel": {
+          "nonnegative_numeric": 10984,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 1179,
+          "other_invalid": 0
+        },
+        "p_q": {
+          "nonnegative_numeric": 11775,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 388,
+          "other_invalid": 0
+        },
+        "i_q": {
+          "nonnegative_numeric": 10854,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 1309,
+          "other_invalid": 0
+        }
+      },
+      "retained_rows": 12133
+    },
+    {
+      "archive": "2025_q4.zip",
+      "member": "federal-idr-puf-2025-q4/federal-idr-puf-2025-q4-oon-emergency-&-non-emergency.csv",
+      "crc32": "a467badd",
+      "source_rows": 1407684,
+      "member_bytes": 726636736,
+      "numeric_audit_before_component_exclusion": {
+        "q_rel": {
+          "nonnegative_numeric": 1047270,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 354827,
+          "other_invalid": 0
+        },
+        "p_rel": {
+          "nonnegative_numeric": 1134991,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 267106,
+          "other_invalid": 0
+        },
+        "i_rel": {
+          "nonnegative_numeric": 1111365,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 290732,
+          "other_invalid": 0
+        },
+        "p_q": {
+          "nonnegative_numeric": 1132650,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 269447,
+          "other_invalid": 0
+        },
+        "i_q": {
+          "nonnegative_numeric": 1020492,
+          "negative_numeric_excluded": 0,
+          "missing_or_suppressed_token": 381605,
+          "other_invalid": 0
+        }
+      },
+      "retained_rows": 1301418
+    }
+  ],
+  "prediction_sha256": "89e8943c2bc68c660ee72a06a1bbd17329e927487e0107db3a2636b9cefa608c",
+  "configuration": {
+    "seed": 42,
+    "min_support": 30,
+    "threads": 4,
+    "max_trees": 250,
+    "reference_levels": [
+      [
+        "segment",
+        "code_type",
+        "code",
+        "state",
+        "place",
+        "item_type"
+      ],
+      [
+        "segment",
+        "code_type",
+        "code",
+        "state",
+        "place"
+      ],
+      [
+        "segment",
+        "code_type",
+        "code",
+        "state"
+      ],
+      [
+        "segment",
+        "code_type",
+        "code",
+        "place"
+      ],
+      [
+        "segment",
+        "code_type",
+        "code"
+      ]
+    ],
+    "development_objective": "WAPE + absolute relative aggregate bias; MAE if zero target total",
+    "reference_fit": "Q3 fit partition only"
+  },
+  "q3_split": {
+    "fit_rows": 1197939,
+    "development_rows": 301059
+  },
+  "selected_methods": {
+    "qpa": "conditional_mean",
+    "provider": "conditional_mean",
+    "insurer": "conditional_mean",
+    "initial": "conditional_mean",
+    "costshare": "conditional_mean"
+  },
+  "q3_development": {
+    "qpa": {
+      "selected": "conditional_mean",
+      "candidates": {
+        "historical_median": {
+          "observed": 244017,
+          "evaluated": 241733,
+          "coverage": 0.9906399963936939,
+          "mae": 304.12808081643794,
+          "median_absolute_error": 41.49000000000001,
+          "rmse": 8903.271115223099,
+          "wape": 0.598440160385266,
+          "relative_total_bias": -0.3864936308999878,
+          "observed_total": 122849030.24000001,
+          "observed_absolute_exposure": 122849030.24000001,
+          "estimated_total": 75368662.49000001,
+          "error_quantiles_p10_p50_p90": [
+            -397.178,
+            0.0,
+            91.51600000000035
+          ],
+          "selection_score": 0.9849337912852538
+        },
+        "ratio_reconstruction": {
+          "observed": 244017,
+          "evaluated": 241840,
+          "coverage": 0.9910784904330436,
+          "mae": 237.0068982768054,
+          "median_absolute_error": 16.607278760882764,
+          "rmse": 7926.697168878897,
+          "wape": 0.46628851735065385,
+          "relative_total_bias": -0.046896102533292,
+          "observed_total": 122923353.56,
+          "observed_absolute_exposure": 122923353.56,
+          "estimated_total": 117158727.36771414,
+          "error_quantiles_p10_p50_p90": [
+            -148.7905,
+            0.0,
+            62.51
+          ],
+          "selection_score": 0.5131846198839458
+        },
+        "conditional_mean": {
+          "observed": 244017,
+          "evaluated": 241733,
+          "coverage": 0.9906399963936939,
+          "mae": 128.26538290271696,
+          "median_absolute_error": 15.006030548280535,
+          "rmse": 8660.624274035834,
+          "wape": 0.25239088778029967,
+          "relative_total_bias": -0.05750498484463408,
+          "observed_total": 122849030.24000001,
+          "observed_absolute_exposure": 122849030.24000001,
+          "estimated_total": 115784598.61787081,
+          "error_quantiles_p10_p50_p90": [
+            -58.18978492733112,
+            1.8243950505446946,
+            71.75165437359564
+          ],
+          "selection_score": 0.30989587262493373
+        }
+      },
+      "training_observations": 963323,
+      "best_iteration": 250
+    },
+    "provider": {
+      "selected": "conditional_mean",
+      "candidates": {
+        "historical_median": {
+          "observed": 273098,
+          "evaluated": 270687,
+          "coverage": 0.9911716673135651,
+          "mae": 1489.908951704367,
+          "median_absolute_error": 159.34000000000003,
+          "rmse": 41328.60118004052,
+          "wape": 0.5162518957233371,
+          "relative_total_bias": -0.2642012413203408,
+          "observed_total": 781205817.84,
+          "observed_absolute_exposure": 781205817.84,
+          "estimated_total": 574810271.04,
+          "error_quantiles_p10_p50_p90": [
+            -2374.16,
+            0.0,
+            501.6259999999994
+          ],
+          "selection_score": 0.7804531370436778
+        },
+        "ratio_reconstruction": {
+          "observed": 273098,
+          "evaluated": 270687,
+          "coverage": 0.9911716673135651,
+          "mae": 2580.038269327418,
+          "median_absolute_error": 98.12250000000006,
+          "rmse": 356414.9925913637,
+          "wape": 0.8939805657623351,
+          "relative_total_bias": 0.5170508523389338,
+          "observed_total": 781205817.84,
+          "observed_absolute_exposure": 781205817.84,
+          "estimated_total": 1185128951.806306,
+          "error_quantiles_p10_p50_p90": [
+            -1032.3403969510618,
+            0.0,
+            556.4513546639866
+          ],
+          "selection_score": 1.4110314181012689
+        },
+        "conditional_mean": {
+          "observed": 273098,
+          "evaluated": 270687,
+          "coverage": 0.9911716673135651,
+          "mae": 657.8323147842364,
+          "median_absolute_error": 79.6590887250286,
+          "rmse": 27551.938555939785,
+          "wape": 0.2279382100409174,
+          "relative_total_bias": -0.03896388800667676,
+          "observed_total": 781205817.84,
+          "observed_absolute_exposure": 781205817.84,
+          "estimated_total": 750767001.8435179,
+          "error_quantiles_p10_p50_p90": [
+            -401.0812443384553,
+            9.223493546056773,
+            453.8437881562792
+          ],
+          "selection_score": 0.2669020980475942
+        }
+      },
+      "training_observations": 1077351,
+      "best_iteration": 250
+    },
+    "insurer": {
+      "selected": "conditional_mean",
+      "candidates": {
+        "historical_median": {
+          "observed": 220726,
+          "evaluated": 218429,
+          "coverage": 0.9895934325815717,
+          "mae": 331.20137012484605,
+          "median_absolute_error": 61.5,
+          "rmse": 2140.688925324078,
+          "wape": 0.5734524818729723,
+          "relative_total_bias": -0.28805367471165993,
+          "observed_total": 126155150.36000001,
+          "observed_absolute_exposure": 126155150.36000001,
+          "estimated_total": 89815695.715,
+          "error_quantiles_p10_p50_p90": [
+            -458.80599999999987,
+            0.0,
+            147.34
+          ],
+          "selection_score": 0.8615061565846323
+        },
+        "ratio_reconstruction": {
+          "observed": 220726,
+          "evaluated": 218579,
+          "coverage": 0.990273008163968,
+          "mae": 248.37199952592968,
+          "median_absolute_error": 13.875,
+          "rmse": 4633.959100083868,
+          "wape": 0.42989246589282964,
+          "relative_total_bias": 0.1183645309237715,
+          "observed_total": 126284844.67999999,
+          "observed_absolute_exposure": 126284844.67999999,
+          "estimated_total": 141232491.08332953,
+          "error_quantiles_p10_p50_p90": [
+            -113.55461627960439,
+            0.0,
+            72.74320544936353
+          ],
+          "selection_score": 0.5482569968166011
+        },
+        "conditional_mean": {
+          "observed": 220726,
+          "evaluated": 218429,
+          "coverage": 0.9895934325815717,
+          "mae": 103.50594390053033,
+          "median_absolute_error": 13.300777080101255,
+          "rmse": 1239.9455192334965,
+          "wape": 0.17921345070519987,
+          "relative_total_bias": -0.019116629011699245,
+          "observed_total": 126155150.36000001,
+          "observed_absolute_exposure": 126155150.36000001,
+          "estimated_total": 123743489.15265274,
+          "error_quantiles_p10_p50_p90": [
+            -56.33980289698395,
+            0.0012065501670535962,
+            65.27436488675846
+          ],
+          "selection_score": 0.19833007971689912
+        }
+      },
+      "training_observations": 865832,
+      "best_iteration": 250
+    },
+    "initial": {
+      "selected": "conditional_mean",
+      "candidates": {
+        "historical_median": {
+          "observed": 286612,
+          "evaluated": 281017,
+          "coverage": 0.9804788354988626,
+          "mae": 206.20108399135995,
+          "median_absolute_error": 41.00999999999999,
+          "rmse": 1430.0308027830768,
+          "wape": 0.6381683402469355,
+          "relative_total_bias": -0.3074377378125715,
+          "observed_total": 90800508.84,
+          "observed_absolute_exposure": 90800508.84,
+          "estimated_total": 62885005.81,
+          "error_quantiles_p10_p50_p90": [
+            -238.02399999999972,
+            0.0,
+            134.11
+          ],
+          "selection_score": 0.945606078059507
+        },
+        "ratio_reconstruction": {
+          "observed": 286612,
+          "evaluated": 281017,
+          "coverage": 0.9804788354988626,
+          "mae": 224.15680351859777,
+          "median_absolute_error": 37.02224079153325,
+          "rmse": 5305.369470416388,
+          "wape": 0.6937392010146557,
+          "relative_total_bias": 0.14515695754579477,
+          "observed_total": 90800508.84,
+          "observed_absolute_exposure": 90800508.84,
+          "estimated_total": 103980834.44682443,
+          "error_quantiles_p10_p50_p90": [
+            -106.21606565702442,
+            4.535790182646508,
+            172.84376360944168
+          ],
+          "selection_score": 0.8388961585604504
+        },
+        "conditional_mean": {
+          "observed": 286612,
+          "evaluated": 281017,
+          "coverage": 0.9804788354988626,
+          "mae": 155.11497619473727,
+          "median_absolute_error": 33.2360636780146,
+          "rmse": 1686.5897001901003,
+          "wape": 0.4800627862353341,
+          "relative_total_bias": -0.021356784207681504,
+          "observed_total": 90800508.84,
+          "observed_absolute_exposure": 90800508.84,
+          "estimated_total": 88861301.96675645,
+          "error_quantiles_p10_p50_p90": [
+            -106.62355325054256,
+            -0.11194553576055455,
+            141.03381799878102
+          ],
+          "selection_score": 0.5014195704430157
+        }
+      },
+      "training_observations": 1117753,
+      "best_iteration": 250
+    },
+    "costshare": {
+      "selected": "conditional_mean",
+      "candidates": {
+        "historical_median": {
+          "observed": 301057,
+          "evaluated": 295231,
+          "coverage": 0.9806481829022411,
+          "mae": 122.35481455199489,
+          "median_absolute_error": 12.01,
+          "rmse": 1605.4333615874473,
+          "wape": 0.9530788561385372,
+          "relative_total_bias": -0.8069913855870301,
+          "observed_total": 37901306.92999999,
+          "observed_absolute_exposure": 37901306.92999999,
+          "estimated_total": 7315278.735,
+          "error_quantiles_p10_p50_p90": [
+            -173.76,
+            0.0,
+            30.0
+          ],
+          "selection_score": 1.7600702417255674
+        },
+        "ratio_reconstruction": {
+          "observed": 301057,
+          "evaluated": 295231,
+          "coverage": 0.9806481829022411,
+          "mae": 127.48562878229592,
+          "median_absolute_error": 13.675197464937503,
+          "rmse": 1614.1829567286472,
+          "wape": 0.993045167031817,
+          "relative_total_bias": -0.6346805562371498,
+          "observed_total": 37901306.92999999,
+          "observed_absolute_exposure": 37901306.92999999,
+          "estimated_total": 13846084.365552666,
+          "error_quantiles_p10_p50_p90": [
+            -157.89771190118879,
+            0.0,
+            33.983706791904645
+          ],
+          "selection_score": 1.6277257232689668
+        },
+        "conditional_mean": {
+          "observed": 301057,
+          "evaluated": 295231,
+          "coverage": 0.9806481829022411,
+          "mae": 129.13532606969125,
+          "median_absolute_error": 30.317896115501988,
+          "rmse": 1432.140503923202,
+          "wape": 1.0058954305004233,
+          "relative_total_bias": -0.15548127141116944,
+          "observed_total": 37901306.92999999,
+          "observed_absolute_exposure": 37901306.92999999,
+          "estimated_total": 32008363.540378634,
+          "error_quantiles_p10_p50_p90": [
+            -99.45355449677875,
+            9.913262740269253,
+            98.27407846400978
+          ],
+          "selection_score": 1.1613767019115928
+        }
+      },
+      "training_observations": 1175505,
+      "best_iteration": 250
+    }
+  },
+  "q4_anonymous_validation": {
+    "qpa": {
+      "historical_median": {
+        "observed": 1081986,
+        "evaluated": 1070248,
+        "coverage": 0.9891514307948531,
+        "mae": 312.8358375768981,
+        "median_absolute_error": 42.15999999999999,
+        "rmse": 16053.452875286142,
+        "wape": 0.601208371193882,
+        "relative_total_bias": -0.4027401495086317,
+        "observed_total": 556898316.02,
+        "observed_absolute_exposure": 556898316.02,
+        "estimated_total": 332613004.96500003,
+        "error_quantiles_p10_p50_p90": [
+          -413.51649999999995,
+          0.0,
+          95.14
+        ],
+        "selection_score": 1.0039485207025138
+      },
+      "ratio_reconstruction": {
+        "observed": 1081986,
+        "evaluated": 1070248,
+        "coverage": 0.9891514307948531,
+        "mae": 266.59767200112236,
+        "median_absolute_error": 17.98781890422417,
+        "rmse": 16065.878990123667,
+        "wape": 0.5123477968168434,
+        "relative_total_bias": -0.050677540162665256,
+        "observed_total": 556898316.02,
+        "observed_absolute_exposure": 556898316.02,
+        "estimated_total": 528676079.2433759,
+        "error_quantiles_p10_p50_p90": [
+          -155.0,
+          0.0,
+          56.85000000000001
+        ],
+        "selection_score": 0.5630253369795086
+      },
+      "conditional_mean": {
+        "observed": 1081986,
+        "evaluated": 1070248,
+        "coverage": 0.9891514307948531,
+        "mae": 140.83356795372737,
+        "median_absolute_error": 17.84529332537332,
+        "rmse": 15921.061072840348,
+        "wape": 0.2706541573200371,
+        "relative_total_bias": -0.07787239064028276,
+        "observed_total": 556898316.02,
+        "observed_absolute_exposure": 556898316.02,
+        "estimated_total": 513531312.8079749,
+        "error_quantiles_p10_p50_p90": [
+          -81.92297015914109,
+          0.8685609207459493,
+          70.69029940378124
+        ],
+        "selection_score": 0.3485265479603199
+      }
+    },
+    "provider": {
+      "historical_median": {
+        "observed": 1181993,
+        "evaluated": 1170183,
+        "coverage": 0.9900084010649809,
+        "mae": 2207.640011720389,
+        "median_absolute_error": 195.31,
+        "rmse": 298274.72450394515,
+        "wape": 0.5899010838083113,
+        "relative_total_bias": -0.39354288616190536,
+        "observed_total": 4379281345.200001,
+        "observed_absolute_exposure": 4379281345.200001,
+        "estimated_total": 2655846325.295,
+        "error_quantiles_p10_p50_p90": [
+          -2736.13,
+          0.0,
+          635.4100000000001
+        ],
+        "selection_score": 0.9834439699702167
+      },
+      "ratio_reconstruction": {
+        "observed": 1181993,
+        "evaluated": 1170183,
+        "coverage": 0.9900084010649809,
+        "mae": 3953.3758016591287,
+        "median_absolute_error": 114.01999999999998,
+        "rmse": 910757.5420135824,
+        "wape": 1.0563772434450904,
+        "relative_total_bias": 0.6891733049500057,
+        "observed_total": 4379281345.200001,
+        "observed_absolute_exposure": 4379281345.200001,
+        "estimated_total": 7397365143.177391,
+        "error_quantiles_p10_p50_p90": [
+          -1333.7292904032515,
+          -4.606813186813184,
+          441.0491992027678
+        ],
+        "selection_score": 1.7455505483950962
+      },
+      "conditional_mean": {
+        "observed": 1181993,
+        "evaluated": 1170183,
+        "coverage": 0.9900084010649809,
+        "mae": 1359.0544624931738,
+        "median_absolute_error": 102.08637582149407,
+        "rmse": 251812.17836625729,
+        "wape": 0.3631514631565694,
+        "relative_total_bias": -0.17321024148888653,
+        "observed_total": 4379281345.200001,
+        "observed_absolute_exposure": 4379281345.200001,
+        "estimated_total": 3620744965.850132,
+        "error_quantiles_p10_p50_p90": [
+          -659.5988903302025,
+          3.221685330345423,
+          435.6799455460827
+        ],
+        "selection_score": 0.5363617046454559
+      }
+    },
+    "insurer": {
+      "historical_median": {
+        "observed": 1051063,
+        "evaluated": 1038508,
+        "coverage": 0.9880549500838675,
+        "mae": 358.63539279427795,
+        "median_absolute_error": 60.0,
+        "rmse": 10145.473158784504,
+        "wape": 0.5955654213003674,
+        "relative_total_bias": -0.349794298421548,
+        "observed_total": 625364924.1199999,
+        "observed_absolute_exposure": 625364924.1199999,
+        "estimated_total": 406615839.23,
+        "error_quantiles_p10_p50_p90": [
+          -563.99,
+          0.0,
+          143.22000000000003
+        ],
+        "selection_score": 0.9453597197219155
+      },
+      "ratio_reconstruction": {
+        "observed": 1051063,
+        "evaluated": 1038508,
+        "coverage": 0.9880549500838675,
+        "mae": 315.4132568568173,
+        "median_absolute_error": 19.542564757091352,
+        "rmse": 16409.87705621939,
+        "wape": 0.5237888757716848,
+        "relative_total_bias": 0.1125468400832387,
+        "observed_total": 625364924.1199999,
+        "observed_absolute_exposure": 625364924.1199999,
+        "estimated_total": 695747770.2286003,
+        "error_quantiles_p10_p50_p90": [
+          -173.6416859937323,
+          0.0,
+          69.97749999999996
+        ],
+        "selection_score": 0.6363357158549234
+      },
+      "conditional_mean": {
+        "observed": 1051063,
+        "evaluated": 1038508,
+        "coverage": 0.9880549500838675,
+        "mae": 143.84546912934056,
+        "median_absolute_error": 18.504394943385627,
+        "rmse": 9883.714122202935,
+        "wape": 0.2388759981458572,
+        "relative_total_bias": -0.0708788421014652,
+        "observed_total": 625364924.1199999,
+        "observed_absolute_exposure": 625364924.1199999,
+        "estimated_total": 581039782.4075037,
+        "error_quantiles_p10_p50_p90": [
+          -97.82924509227293,
+          2.4909021915250764e-05,
+          72.14590751167952
+        ],
+        "selection_score": 0.30975484024732236
+      }
+    },
+    "initial": {
+      "historical_median": {
+        "observed": 1253177,
+        "evaluated": 1225063,
+        "coverage": 0.9775658187151536,
+        "mae": 295.1768810338733,
+        "median_absolute_error": 43.44,
+        "rmse": 78015.44704150897,
+        "wape": 0.7119675140033046,
+        "relative_total_bias": -0.46448221883010676,
+        "observed_total": 507902774.07,
+        "observed_absolute_exposure": 507902774.07,
+        "estimated_total": 271990966.62,
+        "error_quantiles_p10_p50_p90": [
+          -287.36,
+          -1.8199999999999932,
+          124.53999999999999
+        ],
+        "selection_score": 1.1764497328334114
+      },
+      "ratio_reconstruction": {
+        "observed": 1253177,
+        "evaluated": 1225063,
+        "coverage": 0.9775658187151536,
+        "mae": 311.37175016880553,
+        "median_absolute_error": 36.11380004219387,
+        "rmse": 78022.84567637098,
+        "wape": 0.7510295864705699,
+        "relative_total_bias": -0.09695249984444178,
+        "observed_total": 507902774.07,
+        "observed_absolute_exposure": 507902774.07,
+        "estimated_total": 458660330.44598675,
+        "error_quantiles_p10_p50_p90": [
+          -133.32000000000005,
+          2.230000000000004,
+          165.45800962003744
+        ],
+        "selection_score": 0.8479820863150117
+      },
+      "conditional_mean": {
+        "observed": 1253177,
+        "evaluated": 1225063,
+        "coverage": 0.9775658187151536,
+        "mae": 264.034817935091,
+        "median_absolute_error": 36.162884344804866,
+        "rmse": 78277.88040198389,
+        "wape": 0.6368527652881784,
+        "relative_total_bias": -0.1954659125782211,
+        "observed_total": 507902774.07,
+        "observed_absolute_exposure": 507902774.07,
+        "estimated_total": 408625094.83539736,
+        "error_quantiles_p10_p50_p90": [
+          -139.7070556816291,
+          -2.068679368192953,
+          132.0124651510533
+        ],
+        "selection_score": 0.8323186778663995
+      }
+    },
+    "costshare": {
+      "historical_median": {
+        "observed": 1319134,
+        "evaluated": 1289867,
+        "coverage": 0.9778134745977285,
+        "mae": 114.56181605933016,
+        "median_absolute_error": 11.42,
+        "rmse": 1597.8264484231802,
+        "wape": 0.9598200998684338,
+        "relative_total_bias": -0.7743168506364999,
+        "observed_total": 153955419.37,
+        "observed_absolute_exposure": 153955419.37,
+        "estimated_total": 34745143.905,
+        "error_quantiles_p10_p50_p90": [
+          -163.11,
+          0.0,
+          35.64
+        ],
+        "selection_score": 1.7341369505049338
+      },
+      "ratio_reconstruction": {
+        "observed": 1319134,
+        "evaluated": 1289867,
+        "coverage": 0.9778134745977285,
+        "mae": 123.81441051673629,
+        "median_absolute_error": 12.89179198548808,
+        "rmse": 1621.9882644805941,
+        "wape": 1.037340048849955,
+        "relative_total_bias": -0.5595978750711559,
+        "observed_total": 153955419.37,
+        "observed_absolute_exposure": 153955419.37,
+        "estimated_total": 67802293.83485931,
+        "error_quantiles_p10_p50_p90": [
+          -148.16690809692187,
+          0.0,
+          36.585769137772616
+        ],
+        "selection_score": 1.5969379239211108
+      },
+      "conditional_mean": {
+        "observed": 1319134,
+        "evaluated": 1289867,
+        "coverage": 0.9778134745977285,
+        "mae": 131.00039747011272,
+        "median_absolute_error": 31.84144605440749,
+        "rmse": 1534.1999902860382,
+        "wape": 1.0975455776421226,
+        "relative_total_bias": -0.11712860440078798,
+        "observed_total": 153955419.37,
+        "observed_absolute_exposure": 153955419.37,
+        "estimated_total": 135922835.95925385,
+        "error_quantiles_p10_p50_p90": [
+          -91.33021242097188,
+          11.655815256251145,
+          108.35974807320314
+        ],
+        "selection_score": 1.2146741820429106
+      }
+    },
+    "provider_transfer": {
+      "observed": 1125261,
+      "evaluated": 1114367,
+      "coverage": 0.9903186905082465,
+      "mae": 1416.514488150817,
+      "median_absolute_error": 81.79693444861351,
+      "rmse": 270771.7539323807,
+      "wape": 0.44879293094164524,
+      "relative_total_bias": -0.1781058944244393,
+      "observed_total": 3302433876.25,
+      "observed_absolute_exposure": 3517250143.19,
+      "estimated_total": 2675990893.582658,
+      "error_quantiles_p10_p50_p90": [
+        -527.2094799298011,
+        2.330715836177262,
+        381.1905860434622
+      ],
+      "selection_score": 0.6268988253660845
+    },
+    "insurer_transfer": {
+      "observed": 1003014,
+      "evaluated": 991528,
+      "coverage": 0.9885485147764638,
+      "mae": 277.652397313994,
+      "median_absolute_error": 15.645430233710186,
+      "rmse": 87575.93308256664,
+      "wape": 0.8105253940810409,
+      "relative_total_bias": 0.17553952334634923,
+      "observed_total": 27530718.56999997,
+      "observed_absolute_exposure": 339656386.10999995,
+      "estimated_total": 87153838.68929294,
+      "error_quantiles_p10_p50_p90": [
+        -78.4411675688069,
+        -0.25540461040399665,
+        66.13852538942876
+      ],
+      "selection_score": 0.9860649174273901
+    }
+  },
+  "q4_selected_method_slices": {
+    "air": {
+      "qpa": {
+        "observed": 8386,
+        "evaluated": 8305,
+        "coverage": 0.9903410445981398,
+        "mae": 3086.4079104356024,
+        "median_absolute_error": 1465.4195942706388,
+        "rmse": 9609.696774158198,
+        "wape": 0.21873573057446793,
+        "relative_total_bias": -0.061951769907702514,
+        "observed_total": 117185325.09,
+        "observed_absolute_exposure": 117185325.09,
+        "estimated_total": 109925486.793465,
+        "error_quantiles_p10_p50_p90": [
+          -5001.126775268959,
+          -187.6457891488585,
+          3608.681105870683
+        ],
+        "selection_score": 0.28068750048217045
+      },
+      "provider": {
+        "observed": 8343,
+        "evaluated": 8302,
+        "coverage": 0.9950857005873187,
+        "mae": 7461.407343019335,
+        "median_absolute_error": 3999.7295721416085,
+        "rmse": 14583.585005809777,
+        "wape": 0.2217061812741775,
+        "relative_total_bias": -0.043645645072514325,
+        "observed_total": 279399534.13,
+        "observed_absolute_exposure": 279399534.13,
+        "estimated_total": 267204961.22993615,
+        "error_quantiles_p10_p50_p90": [
+          -12836.029123062865,
+          -794.6004009421486,
+          10346.791990417005
+        ],
+        "selection_score": 0.2653518263466918
+      },
+      "insurer": {
+        "observed": 7488,
+        "evaluated": 7373,
+        "coverage": 0.984642094017094,
+        "mae": 3705.408968102673,
+        "median_absolute_error": 1948.1600833306802,
+        "rmse": 7067.469279830284,
+        "wape": 0.2137323283527784,
+        "relative_total_bias": -0.04562493549071806,
+        "observed_total": 127823341.14999999,
+        "observed_absolute_exposure": 127823341.14999999,
+        "estimated_total": 121991409.45582321,
+        "error_quantiles_p10_p50_p90": [
+          -7063.980195393748,
+          -67.29173815590275,
+          4862.274206437348
+        ],
+        "selection_score": 0.25935726384349644
+      },
+      "initial": {
+        "observed": 6917,
+        "evaluated": 6752,
+        "coverage": 0.9761457279167269,
+        "mae": 5238.915664751389,
+        "median_absolute_error": 2702.568330372091,
+        "rmse": 35056.14580382822,
+        "wape": 0.4292438413519537,
+        "relative_total_bias": -0.12176763786676617,
+        "observed_total": 82408074.76,
+        "observed_absolute_exposure": 82408074.76,
+        "estimated_total": 72373438.15532693,
+        "error_quantiles_p10_p50_p90": [
+          -7664.302412269468,
+          -204.54032577646427,
+          6379.70361160695
+        ],
+        "selection_score": 0.5510114792187198
+      },
+      "costshare": {
+        "observed": 12266,
+        "evaluated": 12098,
+        "coverage": 0.9863036034567096,
+        "mae": 951.1826029136305,
+        "median_absolute_error": 369.03666373997015,
+        "rmse": 6519.646123897887,
+        "wape": 1.4452917224845812,
+        "relative_total_bias": -0.18010557204815367,
+        "observed_total": 7961996.149999999,
+        "observed_absolute_exposure": 7961996.149999999,
+        "estimated_total": 6527996.278759053,
+        "error_quantiles_p10_p50_p90": [
+          -786.6248860486189,
+          198.15928274388193,
+          881.4595127035558
+        ],
+        "selection_score": 1.6253972945327348
+      }
+    },
+    "non_air": {
+      "qpa": {
+        "observed": 1073600,
+        "evaluated": 1061943,
+        "coverage": 0.9891421385991058,
+        "mae": 117.79749641852072,
+        "median_absolute_error": 17.551351257656478,
+        "rmse": 15960.587232347398,
+        "wape": 0.2844906321157282,
+        "relative_total_bias": -0.08211530170878702,
+        "observed_total": 439712990.92999995,
+        "observed_absolute_exposure": 439712990.92999995,
+        "estimated_total": 403605826.0145099,
+        "error_quantiles_p10_p50_p90": [
+          -78.4301065019704,
+          0.8808528716997639,
+          68.36140320028187
+        ],
+        "selection_score": 0.36660593382451523
+      },
+      "provider": {
+        "observed": 1173650,
+        "evaluated": 1161881,
+        "coverage": 0.9899723086098923,
+        "mae": 1315.4512590548457,
+        "median_absolute_error": 100.55307739438092,
+        "rmse": 252707.20831501883,
+        "wape": 0.372790703428355,
+        "relative_total_bias": -0.18203983452269842,
+        "observed_total": 4099881811.0699997,
+        "observed_absolute_exposure": 4099881811.0699997,
+        "estimated_total": 3353540004.620196,
+        "error_quantiles_p10_p50_p90": [
+          -629.242173713046,
+          3.288974888646269,
+          422.2968401527219
+        ],
+        "selection_score": 0.5548305379510534
+      },
+      "insurer": {
+        "observed": 1043575,
+        "evaluated": 1031135,
+        "coverage": 0.9880794384687253,
+        "mae": 118.37896117652122,
+        "median_absolute_error": 18.209333352566944,
+        "rmse": 9900.967338826524,
+        "wape": 0.24533565496999327,
+        "relative_total_bias": -0.07736681985159909,
+        "observed_total": 497541582.97,
+        "observed_absolute_exposure": 497541582.97,
+        "estimated_total": 459048372.95168054,
+        "error_quantiles_p10_p50_p90": [
+          -94.51015448304041,
+          2.548411330564436e-05,
+          69.9510958751145
+        ],
+        "selection_score": 0.32270247482159237
+      },
+      "initial": {
+        "observed": 1246260,
+        "evaluated": 1218311,
+        "coverage": 0.9775737005119317,
+        "mae": 236.46353648256883,
+        "median_absolute_error": 35.70445935776593,
+        "rmse": 78451.09619246026,
+        "wape": 0.6770616133709478,
+        "relative_total_bias": -0.2097394932878125,
+        "observed_total": 425494699.31,
+        "observed_absolute_exposure": 425494699.31,
+        "estimated_total": 336251656.6800705,
+        "error_quantiles_p10_p50_p90": [
+          -136.29035436892423,
+          -2.056873285328791,
+          129.27606650910087
+        ],
+        "selection_score": 0.8868011066587603
+      },
+      "costshare": {
+        "observed": 1306868,
+        "evaluated": 1277769,
+        "coverage": 0.9777337879571617,
+        "mae": 123.23485900310054,
+        "median_absolute_error": 31.28561466813655,
+        "rmse": 1404.8514908831057,
+        "wape": 1.0785806585016164,
+        "relative_total_bias": -0.11369404986478401,
+        "observed_total": 145993423.22,
+        "observed_absolute_exposure": 145993423.22,
+        "estimated_total": 129394839.6804948,
+        "error_quantiles_p10_p50_p90": [
+          -90.7480104048369,
+          11.359784741447962,
+          101.78721746613455
+        ],
+        "selection_score": 1.1922747083664005
+      }
+    },
+    "single_state_msa": {
+      "qpa": {
+        "observed": 833192,
+        "evaluated": 826377,
+        "coverage": 0.9918206127759268,
+        "mae": 109.77544593402786,
+        "median_absolute_error": 15.438015149615865,
+        "rmse": 7007.868181424528,
+        "wape": 0.22720964380343875,
+        "relative_total_bias": -0.04350973818271448,
+        "observed_total": 399260797.94,
+        "observed_absolute_exposure": 399260797.94,
+        "estimated_total": 381889065.1550089,
+        "error_quantiles_p10_p50_p90": [
+          -72.40643472086167,
+          0.49310858808515345,
+          61.90372696255612
+        ],
+        "selection_score": 0.27071938198615325
+      },
+      "provider": {
+        "observed": 899148,
+        "evaluated": 892482,
+        "coverage": 0.9925863150449091,
+        "mae": 1257.3104047745724,
+        "median_absolute_error": 87.3540321087512,
+        "rmse": 279099.7775702773,
+        "wape": 0.38278713785183704,
+        "relative_total_bias": -0.18758683616697083,
+        "observed_total": 2931464497.3999996,
+        "observed_absolute_exposure": 2931464497.3999996,
+        "estimated_total": 2381560346.996935,
+        "error_quantiles_p10_p50_p90": [
+          -561.7536798415322,
+          0.6910872239916444,
+          358.30644189133596
+        ],
+        "selection_score": 0.5703739740188078
+      },
+      "insurer": {
+        "observed": 903926,
+        "evaluated": 895564,
+        "coverage": 0.990749242747747,
+        "mae": 133.1451229743688,
+        "median_absolute_error": 17.765607457738113,
+        "rmse": 10499.776141060474,
+        "wape": 0.2371367346789538,
+        "relative_total_bias": -0.06290965632417565,
+        "observed_total": 502832170.11,
+        "observed_absolute_exposure": 502832170.11,
+        "estimated_total": 471199171.0996404,
+        "error_quantiles_p10_p50_p90": [
+          -89.9311013479647,
+          2.4438222650484172e-05,
+          72.02788846032654
+        ],
+        "selection_score": 0.30004639100312946
+      },
+      "initial": {
+        "observed": 970617,
+        "evaluated": 952542,
+        "coverage": 0.981377824620834,
+        "mae": 284.9785281319572,
+        "median_absolute_error": 36.17823169133831,
+        "rmse": 88724.29161574217,
+        "wape": 0.6639148065263553,
+        "relative_total_bias": -0.20850756199879605,
+        "observed_total": 408868750.14,
+        "observed_absolute_exposure": 408868750.14,
+        "estimated_total": 323616523.87081367,
+        "error_quantiles_p10_p50_p90": [
+          -134.0240999961829,
+          -2.830161054400392,
+          128.54388174179218
+        ],
+        "selection_score": 0.8724223685251513
+      },
+      "costshare": {
+        "observed": 1011650,
+        "evaluated": 993606,
+        "coverage": 0.982163791825236,
+        "mae": 102.52509639155485,
+        "median_absolute_error": 30.306731261226034,
+        "rmse": 972.8511929271455,
+        "wape": 1.0274091372085596,
+        "relative_total_bias": -0.056724795571368704,
+        "observed_total": 99151883.35000001,
+        "observed_absolute_exposure": 99151883.35000001,
+        "estimated_total": 93527513.03645507,
+        "error_quantiles_p10_p50_p90": [
+          -95.27095548722113,
+          10.221616316601216,
+          101.2249744679286
+        ],
+        "selection_score": 1.0841339327799284
+      }
+    },
+    "state_unavailable": {
+      "qpa": {
+        "observed": 248794,
+        "evaluated": 243871,
+        "coverage": 0.980212545318617,
+        "mae": 246.07657634862986,
+        "median_absolute_error": 28.520305781784117,
+        "rmse": 30757.18915265372,
+        "wape": 0.38068945439918406,
+        "relative_total_bias": -0.1649053521246229,
+        "observed_total": 157637518.07999998,
+        "observed_absolute_exposure": 157637518.07999998,
+        "estimated_total": 131642247.65296601,
+        "error_quantiles_p10_p50_p90": [
+          -130.18960590309214,
+          3.1879548044181334,
+          93.52187573602288
+        ],
+        "selection_score": 0.545594806523807
+      },
+      "provider": {
+        "observed": 282845,
+        "evaluated": 277701,
+        "coverage": 0.9818133606745744,
+        "mae": 1686.0419062575565,
+        "median_absolute_error": 162.59964266725922,
+        "rmse": 129806.42227256334,
+        "wape": 0.3233941669632432,
+        "relative_total_bias": -0.14410125787928596,
+        "observed_total": 1447816847.8000002,
+        "observed_absolute_exposure": 1447816847.8000002,
+        "estimated_total": 1239184618.853197,
+        "error_quantiles_p10_p50_p90": [
+          -1040.077135894392,
+          22.786763820223904,
+          789.6269283700867
+        ],
+        "selection_score": 0.46749542484252915
+      },
+      "insurer": {
+        "observed": 147137,
+        "evaluated": 142944,
+        "coverage": 0.9715027491385579,
+        "mae": 210.88462295133482,
+        "median_absolute_error": 25.488349578184796,
+        "rmse": 4360.431285259193,
+        "wape": 0.24601333567264363,
+        "relative_total_bias": -0.10358163255761707,
+        "observed_total": 122532754.01,
+        "observed_absolute_exposure": 122532754.01,
+        "estimated_total": 109840611.3078633,
+        "error_quantiles_p10_p50_p90": [
+          -165.2755956865739,
+          2.6262987802990707e-05,
+          72.49860026124347
+        ],
+        "selection_score": 0.3495949682302607
+      },
+      "initial": {
+        "observed": 282560,
+        "evaluated": 272521,
+        "coverage": 0.9644712627406569,
+        "mae": 190.83031773751594,
+        "median_absolute_error": 36.08818316821282,
+        "rmse": 5442.743397607135,
+        "wape": 0.5251252746925071,
+        "relative_total_bias": -0.14162256978803436,
+        "observed_total": 99034023.93,
+        "observed_absolute_exposure": 99034023.93,
+        "estimated_total": 85008570.96458372,
+        "error_quantiles_p10_p50_p90": [
+          -163.30379790191603,
+          0.18169302189603076,
+          142.12274520639212
+        ],
+        "selection_score": 0.6667478444805415
+      },
+      "costshare": {
+        "observed": 307484,
+        "evaluated": 296261,
+        "coverage": 0.9635005398654889,
+        "mae": 226.50142529173485,
+        "median_absolute_error": 37.271527668338585,
+        "rmse": 2659.643087186942,
+        "wape": 1.2244381226398584,
+        "relative_total_bias": -0.2264126368173204,
+        "observed_total": 54803536.019999996,
+        "observed_absolute_exposure": 54803536.019999996,
+        "estimated_total": 42395322.9227988,
+        "error_quantiles_p10_p50_p90": [
+          -73.97879555834479,
+          18.55800654710343,
+          137.6715477566687
+        ],
+        "selection_score": 1.450850759457179
+      }
+    }
+  },
+  "observed_anonymous_amount_distributions": {
+    "q3": {
+      "qpa": {
+        "observed": 1215814,
+        "coverage": 0.811084471093357,
+        "zero_count": 0,
+        "observed_total": 640252576.13,
+        "p10_p50_p90_p99": [
+          20.93,
+          170.92,
+          816.9569999999995,
+          6018.919399999925
+        ],
+        "max": 13544647.0
+      },
+      "provider": {
+        "observed": 1359555,
+        "coverage": 0.9069758598743961,
+        "zero_count": 912,
+        "observed_total": 4477018636.309999,
+        "p10_p50_p90_p99": [
+          129.35,
+          704.0,
+          5500.0,
+          42000.0
+        ],
+        "max": 263442351.0
+      },
+      "insurer": {
+        "observed": 1095263,
+        "coverage": 0.7306634164955523,
+        "zero_count": 112857,
+        "observed_total": 650257608.6099999,
+        "p10_p50_p90_p99": [
+          0.0,
+          194.79,
+          998.04,
+          7109.10259999997
+        ],
+        "max": 3888262.0
+      },
+      "initial": {
+        "observed": 1426028,
+        "coverage": 0.9513208156381796,
+        "zero_count": 295894,
+        "observed_total": 630280929.05,
+        "p10_p50_p90_p99": [
+          0.0,
+          92.8,
+          523.74,
+          4396.470399999991
+        ],
+        "max": 87027817.0
+      },
+      "costshare": {
+        "observed": 1498988,
+        "coverage": 0.9999933288770232,
+        "zero_count": 747093,
+        "observed_total": 245426857.91000003,
+        "p10_p50_p90_p99": [
+          0.0,
+          0.25,
+          219.97,
+          1508.6659999999777
+        ],
+        "max": 37856939.0
+      }
+    },
+    "q4": {
+      "qpa": {
+        "observed": 1081986,
+        "coverage": 0.8201965010055496,
+        "zero_count": 0,
+        "observed_total": 568938601.0,
+        "p10_p50_p90_p99": [
+          18.99,
+          167.33,
+          843.74,
+          5981.2549999997855
+        ],
+        "max": 15161327.0
+      },
+      "provider": {
+        "observed": 1181993,
+        "coverage": 0.8960065313350197,
+        "zero_count": 441,
+        "observed_total": 4510072101.58,
+        "p10_p50_p90_p99": [
+          128.25,
+          767.55,
+          6581.48,
+          44500.0
+        ],
+        "max": 213160160.0
+      },
+      "insurer": {
+        "observed": 1051063,
+        "coverage": 0.7967554062034038,
+        "zero_count": 85843,
+        "observed_total": 640730347.39,
+        "p10_p50_p90_p99": [
+          7.92,
+          183.99,
+          1048.48,
+          6750.0
+        ],
+        "max": 7670288.0
+      },
+      "initial": {
+        "observed": 1253177,
+        "coverage": 0.9499673660663185,
+        "zero_count": 231328,
+        "observed_total": 572706810.2299999,
+        "p10_p50_p90_p99": [
+          0.0,
+          100.0,
+          586.0,
+          4224.429599999992
+        ],
+        "max": 86103886.0
+      },
+      "costshare": {
+        "observed": 1319134,
+        "coverage": 0.9999658878742006,
+        "zero_count": 683482,
+        "observed_total": 169260273.08999997,
+        "p10_p50_p90_p99": [
+          0.0,
+          0.0,
+          209.89,
+          1422.0401999999956
+        ],
+        "max": 637625.41
+      }
+    }
+  },
+  "ratio_measurement_comparison": {
+    "q3_anonymous_proxy": {
+      "q_rel": {
+        "numeric_share": 0.5959000612409089,
+        "p10_p50_p90": [
+          0.5169499788734684,
+          1.0,
+          2.603623132306263
+        ]
+      },
+      "p_rel": {
+        "numeric_share": 0.6637000182788769,
+        "p10_p50_p90": [
+          0.511891891891892,
+          1.0,
+          2.0
+        ]
+      },
+      "i_rel": {
+        "numeric_share": 0.659927498235488,
+        "p10_p50_p90": [
+          0.14055099631626106,
+          1.0,
+          3.043511111111111
+        ]
+      },
+      "p_q": {
+        "numeric_share": 0.786886973831853,
+        "p10_p50_p90": [
+          1.8450941206896547,
+          4.58340192071571,
+          21.308665152349636
+        ]
+      },
+      "i_q": {
+        "numeric_share": 0.6366893084580499,
+        "p10_p50_p90": [
+          0.9753863400588261,
+          1.0,
+          2.7796760989499916
+        ]
+      }
+    },
+    "q4_anonymous_proxy": {
+      "q_rel": {
+        "numeric_share": 0.6666729837269999,
+        "p10_p50_p90": [
+          0.4894641782059001,
+          1.0,
+          2.739525344271901
+        ]
+      },
+      "p_rel": {
+        "numeric_share": 0.7237311994808893,
+        "p10_p50_p90": [
+          0.5104887218045112,
+          1.0,
+          2.0108463835232464
+        ]
+      },
+      "i_rel": {
+        "numeric_share": 0.7184976413360128,
+        "p10_p50_p90": [
+          0.2313706729121444,
+          1.0,
+          3.0416715194875423
+        ]
+      },
+      "p_q": {
+        "numeric_share": 0.7997989658719552,
+        "p10_p50_p90": [
+          1.9361448037510733,
+          4.938781032266792,
+          24.40348148128262
+        ]
+      },
+      "i_q": {
+        "numeric_share": 0.7182649208333365,
+        "p10_p50_p90": [
+          0.999747850423429,
+          1.0,
+          2.8750940500878883
+        ]
+      }
+    },
+    "q4_identified_published": {
+      "q_rel": {
+        "numeric_share": 0.805794369613361,
+        "p10_p50_p90": [
+          0.5,
+          1.0,
+          2.51
+        ]
+      },
+      "p_rel": {
+        "numeric_share": 0.8725401602221764,
+        "p10_p50_p90": [
+          0.54,
+          1.0,
+          2.0
+        ]
+      },
+      "i_rel": {
+        "numeric_share": 0.8544281874095486,
+        "p10_p50_p90": [
+          0.24,
+          1.0,
+          2.8
+        ]
+      },
+      "p_q": {
+        "numeric_share": 0.8712451971792492,
+        "p10_p50_p90": [
+          1.92,
+          4.95,
+          25.7
+        ]
+      },
+      "i_q": {
+        "numeric_share": 0.785157180802268,
+        "p10_p50_p90": [
+          1.0,
+          1.0,
+          2.86
+        ]
+      }
+    }
+  },
+  "identified_line_audit": {
+    "valid_lines": 1313551,
+    "exact_projected_duplicates_removed": 0,
+    "conflicting_dli_disputes": 0,
+    "nonbinary_line_disputes": 0,
+    "majority_mismatch_disputes": 0
+  },
+  "dispute_estimation": {
+    "disputes": 540177,
+    "status_counts": {
+      "estimated": 502656,
+      "incomplete_financial_support": 37521
+    },
+    "single_decision_line_count": 385167,
+    "single_line_both_offer_evidence": 334541,
+    "single_line_financially_supported": 315434,
+    "multi_decision_line_count": 155010,
+    "financial_fields": {
+      "qpa_estimate": {
+        "available": 503739,
+        "coverage": 0.9325443326909513,
+        "median": 360.37521684887093,
+        "p10_p90": [
+          110.72349701896144,
+          2258.3644665486695
+        ]
+      },
+      "provider_estimate": {
+        "available": 506367,
+        "coverage": 0.9374094046951277,
+        "median": 2842.8399142217313,
+        "p10_p90": [
+          639.3901177881995,
+          18213.49199180657
+        ]
+      },
+      "insurer_estimate": {
+        "available": 503220,
+        "coverage": 0.931583536507478,
+        "median": 461.3675000738659,
+        "p10_p90": [
+          115.60214400854595,
+          2514.9676962769145
+        ]
+      },
+      "initial_estimate": {
+        "available": 514894,
+        "coverage": 0.953194971277933,
+        "median": 267.48027378386337,
+        "p10_p90": [
+          76.10411839238293,
+          1510.4048353829435
+        ]
+      },
+      "costshare_estimate": {
+        "available": 517090,
+        "coverage": 0.9572603054184091,
+        "median": 85.20300924693409,
+        "p10_p90": [
+          20.13978250296257,
+          619.7314877187598
+        ]
+      },
+      "provider_transfer_estimate": {
+        "available": 505623,
+        "coverage": 0.9360320783743107,
+        "median": 2253.6340646292874,
+        "p10_p90": [
+          373.15629080566146,
+          15685.745956050669
+        ]
+      },
+      "insurer_transfer_estimate": {
+        "available": 502656,
+        "coverage": 0.9305394342965362,
+        "median": 29.345919340791397,
+        "p10_p90": [
+          -129.59614215369515,
+          723.5212524025555
+        ]
+      },
+      "historical_transfer_estimate": {
+        "available": 505132,
+        "coverage": 0.9351231170523736,
+        "median": 1563.8444898940547,
+        "p10_p90": [
+          112.41340391954861,
+          13051.520309280393
+        ]
+      },
+      "historical_selected_offer_estimate": {
+        "available": 505848,
+        "coverage": 0.9364486085116546,
+        "median": 2175.2322220897204,
+        "p10_p90": [
+          419.1444294815019,
+          15489.084480212981
+        ]
+      },
+      "provider_gross_additional_payment_estimate": {
+        "available": 505623,
+        "coverage": 0.9360320783743107,
+        "median": 2254.3092771771153,
+        "p10_p90": [
+          373.52428756794075,
+          15689.686190552839
+        ]
+      },
+      "provider_gross_refund_estimate": {
+        "available": 505623,
+        "coverage": 0.9360320783743107,
+        "median": 0.0,
+        "p10_p90": [
+          0.0,
+          0.0
+        ]
+      },
+      "insurer_gross_additional_payment_estimate": {
+        "available": 502656,
+        "coverage": 0.9305394342965362,
+        "median": 34.663002645294625,
+        "p10_p90": [
+          0.0,
+          778.205361087157
+        ]
+      },
+      "insurer_gross_refund_estimate": {
+        "available": 502656,
+        "coverage": 0.9305394342965362,
+        "median": 0.0,
+        "p10_p90": [
+          0.0,
+          173.21047261574904
+        ]
+      },
+      "historical_gross_additional_payment_estimate": {
+        "available": 505132,
+        "coverage": 0.9351231170523736,
+        "median": 1568.8315490323762,
+        "p10_p90": [
+          120.02933522409826,
+          13055.799270395588
+        ]
+      },
+      "historical_gross_refund_estimate": {
+        "available": 505132,
+        "coverage": 0.9351231170523736,
+        "median": 0.0,
+        "p10_p90": [
+          0.0,
+          0.0
+        ]
+      },
+      "provider_additional_payment_estimate": {
+        "available": 505623,
+        "coverage": 0.9360320783743107,
+        "median": 2253.6340646292874,
+        "p10_p90": [
+          373.15629080566146,
+          15685.745956050669
+        ]
+      },
+      "provider_refund_estimate": {
+        "available": 505623,
+        "coverage": 0.9360320783743107,
+        "median": 0.0,
+        "p10_p90": [
+          0.0,
+          0.0
+        ]
+      },
+      "insurer_additional_payment_estimate": {
+        "available": 502656,
+        "coverage": 0.9305394342965362,
+        "median": 29.345919340791397,
+        "p10_p90": [
+          0.0,
+          723.5212524025555
+        ]
+      },
+      "insurer_refund_estimate": {
+        "available": 502656,
+        "coverage": 0.9305394342965362,
+        "median": 0.0,
+        "p10_p90": [
+          0.0,
+          129.59614215369515
+        ]
+      },
+      "historical_additional_payment_estimate": {
+        "available": 505132,
+        "coverage": 0.9351231170523736,
+        "median": 1563.8444898940547,
+        "p10_p90": [
+          112.41340391954861,
+          13051.520309280393
+        ]
+      },
+      "historical_refund_estimate": {
+        "available": 505132,
+        "coverage": 0.9351231170523736,
+        "median": 0.0,
+        "p10_p90": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "by_initiator": [
+      {
+        "initiator": "FEDERAL EMPLOYEES HEALTH BENEFITS (FEHB) CARRIER",
+        "disputes": 1,
+        "complete_both_scenarios": 1,
+        "single_line_financially_supported": 0
+      },
+      {
+        "initiator": "GROUP HEALTH PLAN",
+        "disputes": 5,
+        "complete_both_scenarios": 5,
+        "single_line_financially_supported": 1
+      },
+      {
+        "initiator": "HEALTH CARE FACILITY",
+        "disputes": 133195,
+        "complete_both_scenarios": 120798,
+        "single_line_financially_supported": 65918
+      },
+      {
+        "initiator": "HEALTH CARE PROVIDER",
+        "disputes": 397478,
+        "complete_both_scenarios": 372413,
+        "single_line_financially_supported": 243215
+      },
+      {
+        "initiator": "INDIVIDUAL HEALTH INSURANCE ISSUER",
+        "disputes": 3,
+        "complete_both_scenarios": 1,
+        "single_line_financially_supported": 0
+      },
+      {
+        "initiator": "PROVIDER OF AIR AMBULANCE SERVICES",
+        "disputes": 9495,
+        "complete_both_scenarios": 9438,
+        "single_line_financially_supported": 6300
+      }
+    ]
+  },
+  "limitations": [
+    "The Q4 anonymous validation evaluates known monetary observations using recomputed ratio proxies. CMS reference groups and suppression may differ; identified dispute-level monetary error cannot be measured from this release.",
+    "State proxies are used only for single-state MSAs. Geographic-region distributions, anonymous row patterns and reporting-quarter revisions do not establish record identity or point-in-time availability.",
+    "Q3 development partitions group identical projected anonymous records; dispute-level independence cannot be verified. Q4 monetary validation is not a prospective operational test.",
+    "No outcomes, default decisions, prevailing awards or IDRE compensation are used in monetary estimation features. Observed line winners are used only to construct historical selected-offer estimates.",
+    "Amounts with no historical same-service support are missing; incomplete dispute totals are not summed as complete totals.",
+    "Missing offer ratios do not establish whether an offer was submitted. Estimated missing-side offers are counterfactual scenario amounts, not observed submissions.",
+    "All-provider and all-insurer scenarios for multi-line disputes are not conditional expectations given a majority outcome. Single-line expected values use the frozen majority-win probability; no multi-line EV is asserted.",
+    "Positive incremental payment and refund amounts are estimated from offers less initial payment and cost sharing; both netted dispute amounts and gross line-level balances are retained. These are not collected cash, company revenue or causal impact."
+  ]
+}
