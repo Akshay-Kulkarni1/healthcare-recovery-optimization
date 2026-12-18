@@ -1,8 +1,10 @@
 # Healthcare payment dispute prediction and claim selection
 
+[![Open the live dashboard — compare recovery estimates and test staffing scenarios](.github/dashboard.svg)](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)
+
 Which payment disputes should analysts review when they can handle only a fraction of the queue? This project combines a model of provider win probability with estimates of the additional payment at stake. It compares two ways to select the same number of disputes from the 2025 CMS Federal Independent Dispute Resolution (IDR) program.
 
-[Dashboard HTML](docs/index.html) · [Model development and validation](docs/MODEL_BUILDING_JOURNEY.md) · [CMS public-use reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports)
+**[Open the interactive dashboard ↗](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)** · [Model development and validation](docs/MODEL_BUILDING_JOURNEY.md) · [CMS public-use reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports)
 
 ## Q4 2025 results
 
@@ -20,7 +22,7 @@ The estimated difference was 0.86%, or about $289 per selected dispute. Both 95%
 
 The ranking uses predicted probabilities. The retrospective evaluation credits the estimated additional payment on observed provider wins and assigns zero on losses. It omits collection rates, fees, processing costs and possible refunds. These estimates cannot establish collected revenue or the effect of deploying the policy.
 
-## Explore the dashboard
+## [Explore the dashboard ↗](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)
 
 Open `docs/index.html` in a browser after cloning the repository. The file contains everything needed for the public demo. To regenerate it from [the aggregate snapshot](reporting/aggregate.json), run the following command from the repository root with Python 3.9 or newer.
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 186" width="960" height="186" role="img" aria-labelledby="title desc">
+  <title id="title">Open the live dashboard</title>
+  <desc id="desc">Explore Q4 2025 CMS Federal IDR results. The estimated difference in recovery was $9.12 million at 10% selection capacity.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0"><stop stop-color="#063439"/><stop offset="1" stop-color="#07534f"/></linearGradient>
+    <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#57f2c2" stop-opacity=".42"/><stop offset="1" stop-color="#57f2c2" stop-opacity=".02"/></linearGradient>
+  </defs>
+  <rect width="960" height="186" rx="18" fill="url(#bg)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M34 36h8l4-11 7 21 5-13 3 3h8" stroke="#72f3ca" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="82" y="41" fill="#cdf3e9" font-weight="bold" font-size="15" letter-spacing="1.7">CMS FEDERAL IDR  ·  Q4 2025</text>
+    <rect x="32" y="61" width="435" height="65" rx="12" fill="#82f5ce"/>
+    <text x="54" y="104" fill="#07373b" font-size="31" font-weight="bold" letter-spacing="-.65">Open the live dashboard</text>
+    <path d="M420 103l19-19m-18 0h18v18" fill="none" stroke="#07373b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="34" y="157" fill="#e2f5f1" font-size="17">Compare recovery estimates and test staffing scenarios.</text>
+    <path d="M540 25v136" stroke="#ffffff" stroke-opacity=".2"/>
+    <text x="590" y="38" font-size="16" font-weight="bold" fill="#effff9">Estimated gain vs. amount ranking</text>
+    <path d="M590 61h328M590 101h328M590 141h328" stroke="#c4f1e7" stroke-opacity=".24" stroke-dasharray="3 4"/>
+    <path d="M590.0,93.3 L593.3,83.6 L596.6,86.0 L599.9,76.7 L603.3,77.3 L606.6,69.0 L609.9,68.1 L613.2,63.8 L616.5,62.8 L619.8,66.7 L623.1,71.4 L626.4,79.6 L629.8,80.5 L633.1,79.3 L636.4,67.9 L639.7,68.9 L643.0,76.1 L646.3,81.7 L649.6,79.6 L652.9,76.4 L656.3,81.5 L659.6,88.0 L662.9,90.3 L666.2,93.5 L669.5,98.0 L672.8,100.3 L676.1,103.0 L679.5,103.4 L682.8,103.6 L686.1,106.9 L689.4,109.5 L692.7,109.8 L696.0,109.5 L699.3,112.3 L702.6,109.8 L706.0,107.9 L709.3,104.8 L712.6,104.3 L715.9,104.6 L719.2,106.6 L722.5,106.4 L725.8,103.5 L729.2,102.4 L732.5,102.5 L735.8,100.9 L739.1,101.8 L742.4,102.0 L745.7,102.5 L749.0,104.3 L752.3,106.5 L755.7,108.2 L759.0,109.5 L762.3,109.7 L765.6,110.6 L768.9,113.0 L772.2,113.8 L775.5,115.5 L778.8,116.6 L782.2,118.1 L785.5,119.0 L788.8,119.5 L792.1,119.8 L795.4,120.8 L798.7,121.5 L802.0,122.7 L805.4,123.2 L808.7,124.1 L812.0,124.5 L815.3,126.2 L818.6,127.1 L821.9,127.7 L825.2,128.3 L828.5,128.9 L831.9,129.6 L835.2,130.2 L838.5,130.4 L841.8,130.5 L845.1,130.8 L848.4,130.8 L851.7,131.2 L855.1,131.7 L858.4,132.0 L861.7,132.2 L865.0,132.5 L868.3,132.9 L871.6,133.4 L874.9,133.8 L878.2,134.4 L881.6,134.7 L884.9,135.3 L888.2,135.5 L891.5,136.0 L894.8,136.4 L898.1,137.0 L901.4,137.5 L904.7,138.0 L908.1,138.8 L911.4,139.6 L914.7,140.6 L918.0,141.0 V141 H590Z" fill="url(#fill)"/>
+    <path d="M590.0,93.3 L593.3,83.6 L596.6,86.0 L599.9,76.7 L603.3,77.3 L606.6,69.0 L609.9,68.1 L613.2,63.8 L616.5,62.8 L619.8,66.7 L623.1,71.4 L626.4,79.6 L629.8,80.5 L633.1,79.3 L636.4,67.9 L639.7,68.9 L643.0,76.1 L646.3,81.7 L649.6,79.6 L652.9,76.4 L656.3,81.5 L659.6,88.0 L662.9,90.3 L666.2,93.5 L669.5,98.0 L672.8,100.3 L676.1,103.0 L679.5,103.4 L682.8,103.6 L686.1,106.9 L689.4,109.5 L692.7,109.8 L696.0,109.5 L699.3,112.3 L702.6,109.8 L706.0,107.9 L709.3,104.8 L712.6,104.3 L715.9,104.6 L719.2,106.6 L722.5,106.4 L725.8,103.5 L729.2,102.4 L732.5,102.5 L735.8,100.9 L739.1,101.8 L742.4,102.0 L745.7,102.5 L749.0,104.3 L752.3,106.5 L755.7,108.2 L759.0,109.5 L762.3,109.7 L765.6,110.6 L768.9,113.0 L772.2,113.8 L775.5,115.5 L778.8,116.6 L782.2,118.1 L785.5,119.0 L788.8,119.5 L792.1,119.8 L795.4,120.8 L798.7,121.5 L802.0,122.7 L805.4,123.2 L808.7,124.1 L812.0,124.5 L815.3,126.2 L818.6,127.1 L821.9,127.7 L825.2,128.3 L828.5,128.9 L831.9,129.6 L835.2,130.2 L838.5,130.4 L841.8,130.5 L845.1,130.8 L848.4,130.8 L851.7,131.2 L855.1,131.7 L858.4,132.0 L861.7,132.2 L865.0,132.5 L868.3,132.9 L871.6,133.4 L874.9,133.8 L878.2,134.4 L881.6,134.7 L884.9,135.3 L888.2,135.5 L891.5,136.0 L894.8,136.4 L898.1,137.0 L901.4,137.5 L904.7,138.0 L908.1,138.8 L911.4,139.6 L914.7,140.6 L918.0,141.0" stroke="#7cf3cc" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none"/>
+    <path d="M619.8 66.7V141" stroke="#b6fce6" stroke-dasharray="3 4"/>
+    <circle cx="619.8" cy="66.7" r="5" fill="#07373b" stroke="#aeffdf" stroke-width="3"/>
+    <rect x="674" y="53" width="173" height="30" rx="8" fill="#073538"/>
+    <text x="760.5" y="73.5" font-size="16" font-weight="bold" fill="#a5ffde" text-anchor="middle">+$9.12M at 10%</text>
+    <g fill="#c1e8e3" font-size="14"><text x="590" y="164">1%</text><text x="754" y="164" text-anchor="middle">Selection capacity</text><text x="918" y="164" text-anchor="end">100%</text></g>
+  </g>
+</svg>
