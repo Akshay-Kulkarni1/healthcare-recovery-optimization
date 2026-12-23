@@ -1,14 +1,39 @@
-# Healthcare payment dispute prediction and claim selection
+# Prioritizing Payment Disputes Between Providers and Insurers
 
 [![Open the live dashboard — compare recovery estimates and test staffing scenarios](.github/dashboard.svg)](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)
 
-Which payment disputes should analysts review when they can handle only a fraction of the queue? This project combines a model of provider win probability with estimates of the additional payment at stake. It compares two ways to select the same number of disputes from the 2025 CMS Federal Independent Dispute Resolution (IDR) program.
-
 **[Open the interactive dashboard ↗](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)** · [Model development and validation](docs/MODEL_BUILDING_JOURNEY.md) · [CMS public-use reports](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports)
+
+**Which disputes should analysts prioritize to maximize expected recovery with limited review time?**
+
+Using 2025 CMS Federal Independent Dispute Resolution (IDR) data, this project compares two ways to rank disputes. One considers only the amount at stake. The other also weighs the provider’s chance of winning.
+
+## TL;DR · Q4 2025
+
+At 10% capacity, each method selected **31,544 disputes**.
+
+| Outcome | Probability weighting vs. amount alone |
+| --- | ---: |
+| Historical provider wins | **+1,185** |
+| Estimated recovery | **+$9.12 million (+0.86%)** |
+
+The weighted ranking performed better on both measures in Q4. **The financial result remains inconclusive.** Both 95% confidence intervals for the recovery difference include zero. A prospective test would need to measure actual collections.
+
+[Project overview](#project-overview) · [Q4 results](#q4-2025-results) · [Prediction model](#prediction-model) · [Reproduce the analysis](#reproduce-the-analysis)
+
+## Project overview
+
+![CMS Federal IDR healthcare disputes → ML estimates of provider win probability → financial ranking by probability times amount at stake → analyst assignments → interactive dashboard. At 10% capacity in Q4 2025, the weighted queue contained 1,185 more historical provider wins than ranking by amount alone. Win rates were 86.55% and 82.79%, respectively.](.github/project-overview.svg)
+
+### How selection works
+
+The baseline ranks disputes by the estimated additional payment if the provider wins. The second method multiplies that amount by the model’s predicted probability of a provider win. Each method fills the available slots from the top of its list.
+
+The two methods agree on 91.3% of the selections. The [difference in results](outputs/validation/evaluation_report.json) comes entirely from the 2,739 disputes unique to each queue.
 
 ## Q4 2025 results
 
-At 10% capacity, each policy selected 31,544 of the 315,434 supported single-line disputes. Ranking by estimated amount multiplied by provider win probability yielded **1,185 additional historical provider wins** and **$9.12 million more in estimated recovery**.
+The comparison uses single-line disputes with enough information to estimate both offers. After each queue is fixed, the evaluation uses the recorded outcomes to count provider wins and estimate recovery.
 
 | Outcome | Amount ranking | Amount × win probability |
 | --- | ---: | ---: |
@@ -16,21 +41,26 @@ At 10% capacity, each policy selected 31,544 of the 315,434 supported single-lin
 | Provider wins | 26,115 | 27,300 |
 | Unsuccessful disputes | 5,429 | 4,244 |
 | Win rate | 82.79% | 86.55% |
-| Estimated recovery | $1,059.75M | $1,068.87M |
+| Estimated recovery | &#36;1,059.75M | &#36;1,068.87M |
 
-The estimated difference was 0.86%, or about $289 per selected dispute. Both 95% confidence intervals included zero. Clustering by provider domain gave an interval of −$10.42M to $31.50M. Clustering by payer domain gave −$12.28M to $31.61M. The comparison is inconclusive.
+**Why not rank by win probability alone?** In a [third comparison at the same capacity](outputs/selection/evaluation_metrics.csv), the model picked a queue with a 99.59% historical win rate but only $113.77 million in estimated recovery. That queue favored disputes with much smaller amounts at stake.
 
-The ranking uses predicted probabilities. The retrospective evaluation credits the estimated additional payment on observed provider wins and assigns zero on losses. It omits collection rates, fees, processing costs and possible refunds. These estimates cannot establish collected revenue or the effect of deploying the policy.
+### Interpreting the recovery estimate
 
-## [Explore the dashboard ↗](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)
+The estimated difference was 0.86%, or about $289 per selected dispute. The analysis groups related disputes by provider or payer to account for outcomes that may move together.
 
-Open `docs/index.html` in a browser after cloning the repository. The file contains everything needed for the public demo. To regenerate it from [the aggregate snapshot](reporting/aggregate.json), run the following command from the repository root with Python 3.9 or newer.
+| Grouping | 95% confidence interval for the difference |
+| --- | ---: |
+| Provider domain | −&#36;10.42M to &#36;31.50M |
+| Payer domain | −&#36;12.28M to &#36;31.61M |
 
-```bash
-python3 -m reporting.build --public
-```
+Both intervals include zero. The data are consistent with either a decrease or an increase in recovery.
 
-The public build uses only the Python standard library. Optional checks with Node.js 20 or newer run with `node reporting/check.cjs`.
+The retrospective evaluation credits the estimated additional payment on observed provider wins and assigns zero on losses. It omits collection rates, fees, processing costs and possible refunds. These estimates cannot establish collected revenue or the effect of deploying the policy.
+
+## Explore the dashboard
+
+**[Open the live dashboard ↗](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)**
 
 | View | What to explore |
 | --- | --- |
@@ -41,6 +71,16 @@ The public build uses only the Python standard library. Optional checks with Nod
 | Model & validation | Examine discrimination, calibration, monetary error, policy comparisons and cluster bootstrap intervals. |
 
 The public dashboard uses historical aggregates for the evaluation and a deterministic synthetic queue for interactive staffing and individual assignments. The saved daily comparison stays fixed when staffing changes. The local dashboard uses detailed records and belongs outside the published site.
+
+### Run the public dashboard locally
+
+Open `docs/index.html` in a browser after cloning the repository. The file contains everything needed for the public demo. To regenerate it from [the aggregate snapshot](reporting/aggregate.json), run the following command from the repository root with Python 3.9 or newer.
+
+```bash
+python3 -m reporting.build --public
+```
+
+The public build uses only the Python standard library. Optional checks with Node.js 20 or newer run with `node reporting/check.cjs`.
 
 ## Prediction model
 
@@ -55,6 +95,8 @@ The prediction cohort contains 540,177 Q4 disputes. The monetary comparison uses
 | Log loss | 0.31241 |
 | Brier score | 0.09732 |
 
+### Performance by outcome
+
 | Class | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: |
 | Provider | 87.58% | 98.50% | 0.92719 |
@@ -66,6 +108,8 @@ The model identifies most provider wins but misses many insurer wins. The positi
 | --- | ---: | ---: |
 | Insurer | 23,609 | 63,308 |
 | Provider | 6,805 | 446,455 |
+
+### How the ensemble works
 
 The ensemble combines routed CatBoost (37.5%), LightGBM (37.5%) and a recency-weighted neural network (25%). When both offer ratios are available, CatBoost blends the global model at 30% with a specialist at 70%. Otherwise it uses the global model alone. The classification threshold is approximately 0.48595. Selection uses the continuous probability.
 
@@ -79,7 +123,15 @@ The ensemble combines routed CatBoost (37.5%), LightGBM (37.5%) and a recency-we
 
 ## Reproduce the analysis
 
-The dashboard build and the full research pipeline have different prerequisites. The repository includes frozen estimators and reports. Full replay also requires the matching local encoded dataset at `outputs/idr/evaluation_dataset.npz`. Monetary reconstruction and historical training require the original CMS archives under `data/raw/cms_idr/` named `2025_q1.zip` through `2025_q4.zip` and the accompanying `data_dictionary.xlsx`.
+The repository includes frozen estimators and reports. Choose the inputs for the task you want to run.
+
+| Task | Required inputs |
+| --- | --- |
+| [Build the public dashboard](#run-the-public-dashboard-locally) | The included [aggregate snapshot](reporting/aggregate.json) and Python 3.9 or newer |
+| Replay the frozen estimators | The matching local encoded dataset at `outputs/idr/evaluation_dataset.npz` and the frozen estimators |
+| Reconstruct monetary values or retrain the models | The [CMS public-use files](https://www.cms.gov/initiatives/no-surprise-billing/overview/policies-resources/independent-dispute-resolution-reports) in `data/raw/cms_idr/`, named `2025_q1.zip` through `2025_q4.zip`, plus `data_dictionary.xlsx` |
+
+### Set up the research environment
 
 Use an isolated Python environment for the research pipeline. The [manifest](reproducibility_manifest.json) records the original evaluation environment, replay checks and file hashes. Only load trusted model artifacts.
 
@@ -144,3 +196,5 @@ python -m prediction.rebuild --device cpu --out ../idr-rebuild
 ```
 
 The second command runs the original training sequence in a separate output directory. Apple Silicon users can select `--device mps`. Fitted weights can vary across hardware and library versions. The archived selection experiments in `selection/research_source.zip` include the earlier unit-value benchmark. Active evaluations use `selection/evaluate.py`.
+
+[Back to top](#prioritizing-payment-disputes-between-providers-and-insurers) · [Open the live dashboard ↗](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)

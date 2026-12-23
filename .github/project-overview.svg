@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="411" viewBox="0 0 1080 411" role="img" aria-labelledby="title description">
+  <title id="title">From disputed healthcare claims to analyst assignments and the interactive dashboard</title>
+  <desc id="description">An ML model estimates the probability of a provider win for CMS Federal IDR disputes. Multiplying that probability by the additional payment at stake determines priority. Selected cases are matched to analysts, and an interactive dashboard shows the results. In Q4 2025, the weighted queue included 1,185 more historical provider wins than ranking by amount alone, with 31,544 cases in each queue.</desc>
+  <defs>
+    <linearGradient id="band" x2="1" y2="0"><stop stop-color="#07343e"/><stop offset="1" stop-color="#08564f"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#eff9f6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1078" height="409" rx="20" fill="url(#paper)" stroke="#c5deda" stroke-width="2"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g fill="none" stroke="#51968c" stroke-width="2.6">
+      <path d="M172 68H268m-9-8 9 8-9 8M382 68H478m-9-8 9 8-9 8M592 68H688m-9-8 9 8-9 8M802 68H898m-9-8 9 8-9 8"/>
+    </g>
+    <g fill="white" stroke="#aed7ce" stroke-width="2">
+      <circle cx="120" cy="68" r="41"/><circle cx="330" cy="68" r="41"/>
+      <circle cx="540" cy="68" r="41" fill="#096957" stroke="#096957"/>
+      <circle cx="750" cy="68" r="41"/><circle cx="960" cy="68" r="41"/>
+    </g>
+    <g stroke="#096957" fill="none" stroke-width="2.8">
+      <g transform="translate(120 68)">
+        <path d="M-13-22H6L17-11V18Q17 22 13 22H-13Q-17 22-17 18V-18Q-17-22-13-22Z" fill="#e1f7f1"/>
+        <path d="M6-22V-11H17M-5-14V-4M-10-9H0M-9 5H9M-9 13H3"/>
+      </g>
+      <g transform="translate(330 68)">
+        <path d="M-19-13L0-19V0L-19 13M-19-13L0 0 19 0 0-19M19 0L0 19-19 13" stroke="#5ea895" stroke-width="2.2"/>
+        <g fill="#d4f5ea"><circle cx="-19" cy="-13" r="4.6"/><circle cx="-19" cy="13" r="4.6"/><circle cy="-19" r="4.6"/><circle cy="19" r="4.6"/><circle r="4.6"/><circle cx="19" r="5.2" fill="#086d5f"/></g>
+      </g>
+      <g transform="translate(540 68)" stroke="white">
+        <path d="M-22-14H-7M-22-4H-11M-22 6H-16" stroke="#90f2cd" stroke-width="4"/>
+        <circle cx="8" cy="4" r="16"/>
+        <path d="M13-2C9-6 2-4 2 0S14 3 14 8 6 14 2 10M8-6V14" stroke-width="2.4"/>
+      </g>
+      <g transform="translate(750 68)">
+        <circle cx="-6" cy="-10" r="9" fill="#ddf6ee"/>
+        <path d="M-22 17C-22-1 10-1 10 17H-22Z" fill="#ddf6ee"/>
+        <path d="M10-5L15 0 24-11" stroke-width="3.4"/>
+      </g>
+      <g transform="translate(960 68)">
+        <rect x="-23" y="-18" width="46" height="32" rx="4" fill="#e3f8f2"/>
+        <path d="M0 14V21M-11 21H11M-14 5V-1M-5 5V-9M4 5V-4M13 5V-11" stroke-width="3.5"/>
+      </g>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g text-anchor="middle">
+      <g fill="#0e3540" font-size="19" font-weight="bold" letter-spacing="-.4">
+        <text x="120" y="147">CMS Federal IDR</text>
+        <text x="330" y="147">ML model</text>
+        <text x="540" y="147" fill="#006453">Financial ranking</text>
+        <text x="750" y="147">Analyst assignment</text>
+        <text x="960" y="147">Interactive dashboard</text>
+      </g>
+      <g fill="#38545e" font-size="18">
+        <text x="120" y="180">Healthcare payment</text>
+        <text x="120" y="204">disputes between</text>
+        <text x="120" y="228">providers and insurers</text>
+        <text x="330" y="180">Estimate the</text>
+        <text x="330" y="204">provider’s chance</text>
+        <text x="330" y="228">of winning each case</text>
+        <text x="540" y="180">Rank cases by</text>
+        <text x="540" y="204">win probability ×</text>
+        <text x="540" y="228">amount at stake</text>
+        <text x="750" y="180">Match selected cases</text>
+        <text x="750" y="204">to analysts by skill</text>
+        <text x="750" y="228">and availability</text>
+        <text x="960" y="180">Explore predictions,</text>
+        <text x="960" y="204">recovery estimates</text>
+        <text x="960" y="228">and assignments</text>
+      </g>
+    </g>
+    <path d="M0 261H1080V391Q1080 411 1060 411H20Q0 411 0 391Z" fill="url(#band)"/>
+    <text x="38" y="298" font-size="16" font-weight="bold" letter-spacing="1.5" fill="#b7e6db">Q4 2025  ·  HISTORICAL COMPARISON</text>
+    <text x="36" y="349" font-size="45" letter-spacing="-1" font-weight="bold" fill="#8df4ce">1,185</text>
+    <text x="163" y="349" fill="#ffffff" font-weight="bold" font-size="32" letter-spacing="-.5">more provider wins</text>
+    <text x="38" y="382" font-size="19" fill="#e2f6f2">Each method selected 31,544 disputes at 10% capacity.</text>
+    <path d="M573 288V384" stroke="#69a69e" stroke-width="1.5"/>
+    <g font-size="18" fill="#dcf4ef" text-anchor="middle">
+      <text x="821" y="298" font-size="16" font-weight="bold" letter-spacing="1.5" fill="#b7e6db">PROVIDER WIN RATE</text>
+      <text x="705" y="381">Amount alone</text>
+      <text x="937" y="381">Amount × probability</text>
+      <g font-size="33" font-weight="bold">
+        <text x="705" y="350" fill="#fff">82.79%</text>
+        <text x="937" y="350" fill="#8df4ce">86.55%</text>
+      </g>
+    </g>
+    <path d="M791 338H851m-10-10 10 10-10 10" fill="none" stroke="#8df4ce" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+</svg>
