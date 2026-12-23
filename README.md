@@ -1,4 +1,4 @@
-# Prioritizing Payment Disputes Between Providers and Insurers
+# Healthcare Claim Prioritization and Recovery Optimization
 
 [![Open the live dashboard — compare recovery estimates and test staffing scenarios](.github/dashboard.svg)](https://akshay-kulkarni1.github.io/healthcare-recovery-optimization/)
 
